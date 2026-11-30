@@ -1606,5 +1606,411 @@
   ],
   "title": "Riccardo Patrese",
   "found": true
+ },
+ "rio-haryanto": {
+  "nationality": "{{flagicon|IDN}} Indonesian",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Manor Racing|Manor]]",
+  "off_f1_sections": [
+   "Asian Le Mans Series results"
+  ],
+  "title": "Rio Haryanto",
+  "found": true
+ },
+ "robert-doornbos": {
+  "nationality": "<!-- READ THIS BEFORE CHANGING Competed as Monagasque on this occasion. --> {{flagicon|MON}} Monégasque <small>({{F1|2005}})<ref>{{cite web |url=http://www.fia.com:80/sport/Championships/F1/F1_Season_Guide/2005.html |title=FIA Formula One World Championship Season Guide 2005 |publisher=FIA |url-status=dead |archive-url=https://web.archive.org/web/20060408103555/http://www.fia.com/sport/Championships/F1/F1_Season_Guide/2005.html |archive-date=8 April 2006 |access-date=22 July 2017 }}</ref></small><br>{{flagicon|NLD}} Dutch <small>({{F1|2006}})</small>",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Minardi]], [[Red Bull Racing|Red Bull]]",
+  "relatives": "| current_series    =",
+  "off_f1_sections": [
+   "Motorsports career results"
+  ],
+  "title": "Robert Doornbos",
+  "found": true
+ },
+ "robert-kubica": {
+  "nationality": "{{flagicon|POL}} Polish",
+  "podiums": "10",
+  "points": "274",
+  "teams": "[[BMW in Formula One|BMW Sauber]], [[Renault in Formula One|Renault]], [[Williams Racing|Williams]], [[Alfa Romeo in Formula One|Alfa Romeo]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Complete European Le Mans Series results",
+   "Karting",
+   "Karting record",
+   "Recovery and return to motorsport"
+  ],
+  "title": "Robert Józef Kubica",
+  "found": true
+ },
+ "roberto-merhi": {
+  "nationality": "{{flagicon|ESP}} [[Formula One drivers from Spain|Spanish]]",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Marussia F1|Marussia]]",
+  "off_f1_sections": [],
+  "title": "Roberto Merhi",
+  "found": true
+ },
+ "roberto-moreno": {
+  "nationality": "{{flagicon|BRA}} Brazilian",
+  "podiums": "1",
+  "points": "15",
+  "teams": "[[Team Lotus|Lotus]], [[Automobiles Gonfaronnaises Sportives|AGS]], [[Enzo Coloni Racing Car Systems|Coloni]], [[EuroBrun]], [[Benetton Formula|Benetton]], [[Jordan Grand Prix|Jordan]], [[Minardi]], [[Andrea Moda Formula|Andrea Moda]] and [[Forti]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Daytona results",
+   "Complete 24 Hours of Le Mans results",
+   "Complete 24 Hours of Spa results"
+  ],
+  "title": "Roberto Pupo Moreno",
+  "found": true
+ },
+ "romain-grosjean": {
+  "nationality": "{{flagicon|FRA}} [[Formula One drivers from France|French]]",
+  "podiums": "0",
+  "points": "391",
+  "teams": "[[Renault in Formula One|Renault]], [[Lotus F1|Lotus]], [[Haas F1 Team|Haas]]",
+  "relatives": "{{plainlist|",
+  "off_f1_sections": [],
+  "title": "Romain Grosjean",
+  "found": true
+ },
+ "rubens-barrichello": {
+  "nationality": "{{flagicon|BRA}} [[Formula One drivers from Brazil|Brazilian]]",
+  "podiums": "57",
+  "points": "658",
+  "teams": "[[Jordan Grand Prix|Jordan]], [[Stewart Grand Prix|Stewart]], [[Scuderia Ferrari|Ferrari]], [[Honda in Formula One|Honda]], [[Brawn GP|Brawn]], [[Williams Racing|Williams]]",
+  "off_f1_sections": [
+   "Karting career summary",
+   "Karting record"
+  ],
+  "title": "Rubens Barrichello",
+  "found": true
+ },
+ "ryo-hirakawa": {
+  "nationality": "{{flagicon|JPN}} [[Formula One drivers from Japan|Japanese]]",
+  "podiums": "{{F1stat|HIR|podiums}}",
+  "points": "{{F1stat|HIR|careerpoints}}",
+  "teams": "[[TDS Racing|TDS]], [[G-Drive Racing|G-Drive]], [[Toyota Racing GmbH|Toyota]]",
+  "relatives": "| categorisation = [[File:FIA Gold Driver.png|12px]] [[FIA Gold Categorisation|FIA Gold]] {{small|(2013–2021)}}<br>[[File:FIA Platinum Driver.png|12px]] [[FIA Platinum Categorisation|FIA Platinum]] {{small|(2022–)}}",
+  "off_f1_sections": [
+   "Complete European Le Mans Series results",
+   "Complete Super GT results",
+   "European Le Mans Series (2016–2017)",
+   "Super Formula and Super GT career",
+   "Super GT"
+  ],
+  "title": "Ryō Hirakawa",
+  "found": true
+ },
+ "sakon-yamamoto": {
+  "nationality": "{{flagicon|JPN}} [[Formula One drivers from Japan|Japanese]]",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Super Aguri]], [[Spyker F1|Spyker]], [[Hispania Racing|HRT]]",
+  "off_f1_sections": [
+   "Complete Super GT results"
+  ],
+  "title": "Sakon Yamamoto",
+  "found": true
+ },
+ "satoru-nakajima": {
+  "nationality": "{{flagicon|JPN}} [[Formula One drivers from Japan|Japanese]]",
+  "podiums": "0",
+  "points": "16",
+  "teams": "[[Team Lotus|Lotus]], [[Tyrrell Racing|Tyrrell]]",
+  "off_f1_sections": [],
+  "title": "Satoru Nakajima",
+  "found": true
+ },
+ "scott-speed": {
+  "nationality": "{{flagicon|USA}} American",
+  "podiums": "4",
+  "points": "0",
+  "teams": "[[Scuderia Toro Rosso|Toro Rosso]]",
+  "relatives": "<!-- list of notable relatives with line breaks -->",
+  "off_f1_sections": [],
+  "title": "Scott Speed",
+  "found": true
+ },
+ "sebastian-vettel": {
+  "nationality": "{{flagicon|GER}} [[Formula One drivers from Germany|German]]",
+  "podiums": "122",
+  "points": "3098",
+  "teams": "[[BMW Sauber]], [[Toro Rosso]], [[Red Bull Racing|Red Bull]], [[Scuderia Ferrari|Ferrari]], [[Aston Martin in Formula One|Aston Martin]]",
+  "relatives": "[[Fabian Vettel]] (brother)",
+  "off_f1_sections": [],
+  "title": "Sebastian Vettel",
+  "found": true
+ },
+ "sebastien-bourdais": {
+  "nationality": "{{flagicon|FRA}} French",
+  "podiums": "0",
+  "points": "6",
+  "teams": "[[Scuderia Toro Rosso]]",
+  "relatives": "[[Patrick Bourdais]] (father)",
+  "off_f1_sections": [
+   "American Le Mans Series results",
+   "FIA World Endurance Championship results",
+   "Intercontinental Le Mans Cup results",
+   "Karting",
+   "Le Mans 24 Hours results",
+   "Le Mans Series results",
+   "Motorsports career results",
+   "Other racing",
+   "Sports and touring car racing career"
+  ],
+  "title": "Sebastien Bourdais",
+  "found": true
+ },
+ "sebastien-buemi": {
+  "nationality": "{{flagicon|SUI}} [[Formula One drivers from Switzerland|Swiss]]",
+  "podiums": "58",
+  "points": "29",
+  "teams": "[[DAMS|Renault]], [[Nissan Formula E Team|Nissan]], [[Envision Racing]]-[[Jaguar Cars|Jaguar]]",
+  "relatives": "[[Natacha Gachnang]] (cousin)",
+  "off_f1_sections": [],
+  "title": "Sebastien Buemi",
+  "found": true
+ },
+ "sergey-sirotkin": {
+  "nationality": "{{flagicon|RUS}} [[Formula One drivers from Russia|Russian]]",
+  "podiums": "0",
+  "points": "1",
+  "teams": "[[Williams Grand Prix Engineering|Williams]]",
+  "off_f1_sections": [
+   "Junior racing career",
+   "Karting",
+   "Racing career summary",
+   "Sportscar racing career"
+  ],
+  "title": "Sergey Sirotkin",
+  "found": true
+ },
+ "sergio-perez": {
+  "nationality": "{{flagicon|MEX}} [[Formula One drivers from Mexico|Mexican]]",
+  "podiums": "{{F1stat|PER|podiums}}",
+  "points": "{{F1stat|PER|careerpoints}}",
+  "relatives": "[[Antonio Pérez (racing driver)|Antonio Pérez]] (brother)",
+  "off_f1_sections": [
+   "Karting",
+   "Karting record"
+  ],
+  "title": "Sergio Perez",
+  "found": true
+ },
+ "shinji-nakano": {
+  "nationality": "{{flagicon|JPN}} Japanese",
+  "podiums": "0",
+  "points": "2",
+  "teams": "[[Prost (racing team)|Prost]], [[Minardi]], [[Jordan Grand Prix|Jordan]] (Test Driver)",
+  "off_f1_sections": [
+   "Complete JGTC results"
+  ],
+  "title": "Shinji Nakano",
+  "found": true
+ },
+ "stefan-johansson": {
+  "nationality": "{{flagicon|SWE}} [[Formula One drivers from Sweden|Swedish]]",
+  "podiums": "12",
+  "points": "88",
+  "teams": "[[Shadow Racing Team|Shadow]], [[Spirit (racing team)|Spirit]], [[Tyrrell Racing|Tyrrell]], [[Toleman]], [[Scuderia Ferrari|Ferrari]], [[McLaren (racing)|McLaren]], [[Équipe Ligier|Ligier]], [[Onyx (racing team)|Onyx]], [[Automobiles Gonfaronnaises Sportives|AGS]], [[Footwork Arrows|Footwork]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Stefan Johansson",
+  "found": true
+ },
+ "stefano-modena": {
+  "nationality": "{{flagicon|ITA}} [[Formula One drivers from Italy|Italian]]",
+  "podiums": "2",
+  "points": "17",
+  "teams": "[[Brabham]], [[EuroBrun]], [[Tyrrell Racing|Tyrrell]], [[Jordan Grand Prix|Jordan]]",
+  "off_f1_sections": [],
+  "title": "Stefano Modena",
+  "found": true
+ },
+ "stoffel-vandoorne": {
+  "nationality": "{{flagicon|BEL}} [[Formula One drivers from Belgium|Belgian]]",
+  "podiums": "17",
+  "points": "26",
+  "teams": "[[McLaren]]",
+  "off_f1_sections": [
+   "Other racing"
+  ],
+  "title": "Stoffel Vandoorne",
+  "found": true
+ },
+ "takuma-sato": {
+  "nationality": "{{flagicon|JPN}} [[Formula One drivers from Japan|Japanese]]",
+  "podiums": "1",
+  "points": "44",
+  "teams": "[[Jordan Grand Prix|Jordan]], [[British American Racing|BAR]], [[Super Aguri F1|Super Aguri]]",
+  "off_f1_sections": [],
+  "title": "Takuma Sato",
+  "found": true
+ },
+ "tarso-marques": {
+  "nationality": "{{flagicon|BRA}} Brazilian",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Minardi]]",
+  "off_f1_sections": [
+   "Racing career"
+  ],
+  "title": "Tarso Marques",
+  "found": true
+ },
+ "thierry-boutsen": {
+  "nationality": "{{Flag icon|BEL}} [[Formula One drivers from Belgium|Belgian]]",
+  "podiums": "15",
+  "points": "132",
+  "teams": "[[Arrows Grand Prix International|Arrows]], [[Benetton Formula|Benetton]], [[Williams Racing|Williams]], [[Équipe Ligier|Ligier]], [[Jordan Grand Prix|Jordan]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Complete 24 Hours of Spa results",
+   "Complete FIA GT Championship results"
+  ],
+  "title": "Thierry Boutsen",
+  "found": true
+ },
+ "tiago-monteiro": {
+  "nationality": "{{flagicon|POR}} [[Formula One drivers from Portugal|Portuguese]]",
+  "podiums": "45",
+  "points": "7",
+  "teams": "[[SEAT Sport|SEAT]], [[Sunred]], [[JAS Motorsport|Honda]], [[Boutsen Ginion Racing|Boutsen Ginion]], [[KC Motorgroup|KCMG]], [[Münnich Motorsport|Münnich]], [[Engstler Motorsport|Engstler]]",
+  "off_f1_sections": [],
+  "title": "Tiago Monteiro",
+  "found": true
+ },
+ "timo-glock": {
+  "nationality": "{{flagicon|GER}} [[Formula One drivers from Germany|German]]",
+  "podiums": "3",
+  "points": "51",
+  "teams": "[[Jordan Grand Prix|Jordan]], [[Toyota Racing (Formula One team)|Toyota]], [[Virgin Racing|Virgin]], [[Marussia F1|Marussia]]",
+  "off_f1_sections": [],
+  "title": "Timo Glock",
+  "found": true
+ },
+ "tomas-enge": {
+  "nationality": "{{flagicon|CZE}} Czech",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Prost Grand Prix|Prost]]",
+  "off_f1_sections": [
+   "Complete American Le Mans Series results",
+   "Complete European Le Mans Series results",
+   "Complete FIA GT Championship results",
+   "Complete GT1 World Championship results",
+   "Dakar Rally results"
+  ],
+  "title": "Tomáš Enge",
+  "found": true
+ },
+ "ukyo-katayama": {
+  "nationality": "{{flagicon|JPN}} Japanese",
+  "podiums": "0",
+  "points": "5",
+  "teams": "[[Larrousse]], [[Tyrrell Racing|Tyrrell]], [[Minardi]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Complete JGTC results"
+  ],
+  "title": "Ukyo Katayama",
+  "found": true
+ },
+ "valtteri-bottas": {
+  "nationality": "{{flagicon|FIN}} [[Formula One drivers from Finland|Finnish]]",
+  "podiums": "{{F1stat|BOT|podiums}}",
+  "points": "{{F1stat|BOT|careerpoints}}",
+  "off_f1_sections": [
+   "Junior racing career",
+   "Karting",
+   "Karting record"
+  ],
+  "title": "Valtteri Viktor Bottas",
+  "found": true
+ },
+ "vitaly-petrov": {
+  "nationality": "{{flagicon|RUS}} [[Formula One drivers from Russia|Russian]]",
+  "podiums": "1",
+  "points": "64",
+  "teams": "[[Renault in Formula One|Renault]], [[Caterham F1|Caterham]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Complete European Le Mans Series results"
+  ],
+  "title": "Vitaly Petrov",
+  "found": true
+ },
+ "vitantonio-liuzzi": {
+  "nationality": "{{flagicon|ITA}} [[Formula One drivers from Italy|Italian]]",
+  "podiums": "0",
+  "points": "26",
+  "teams": "[[Red Bull Racing|Red Bull]], [[Toro Rosso]], [[Force India]], [[HRT F1|HRT]]",
+  "relatives": "[[Andrea Caldarelli]] (brother-in-law)",
+  "off_f1_sections": [
+   "Complete Super GT results",
+   "Karting",
+   "Super GT and Super Formula (2014)"
+  ],
+  "title": "Vitantonio Liuzzi",
+  "found": true
+ },
+ "will-stevens": {
+  "nationality": "{{flagicon|GBR}} [[Formula One drivers from the United Kingdom|British]]",
+  "podiums": "19",
+  "points": "0",
+  "teams": "[[Caterham F1|Caterham]], [[Marussia F1|Marussia]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Complete European Le Mans Series results",
+   "Karting",
+   "Le Mans 24 Hours (2017)",
+   "WEC and Blancpain (2016)"
+  ],
+  "title": "Will Stevens",
+  "found": true
+ },
+ "yuji-ide": {
+  "nationality": "{{flagicon|JPN}} Japanese",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Super Aguri F1|Super Aguri]]",
+  "off_f1_sections": [
+   "Complete Super GT results"
+  ],
+  "title": "Yuji Ide",
+  "found": true
+ },
+ "yuki-tsunoda": {
+  "nationality": "{{flagicon|JPN}} [[Formula One drivers from Japan|Japanese]]",
+  "podiums": "{{F1stat|TSU|podiums}}",
+  "points": "{{F1stat|TSU|careerpoints}}",
+  "off_f1_sections": [],
+  "title": "Yuki Tsunoda",
+  "found": true
+ },
+ "zsolt-baumgartner": {
+  "nationality": "{{flagicon|HUN}} Hungarian",
+  "podiums": "0",
+  "points": "1",
+  "teams": "[[Jordan Grand Prix|Jordan]], [[Minardi]]",
+  "off_f1_sections": [
+   "Racing career summary"
+  ],
+  "title": "Zsolt Baumgartner",
+  "found": true
+ },
+ "andre-lotterer": {
+  "nationality": "{{flagicon|DEU}} German",
+  "podiums": "42",
+  "points": "0",
+  "teams": "[[Techeetah]], [[Porsche Formula E Team|Porsche]], [[Andretti Autosport|Andretti]]",
+  "off_f1_sections": [],
+  "title": "André Lotterer",
+  "found": true
  }
 }
