@@ -108,27 +108,29 @@ start index.html       # or python -m http.server
 
 - **Schedule:** Mondays 09:00 UTC — ~2 days after the Sunday race weekend, giving FIA time to post penalties and the official classification to f1db.
 - **Manual:** GitHub → *Actions* → *Run workflow*.
-- **What it does:** `update.py` (f1db → ratings.json, with GITHUB_TOKEN auth) → `bio.py` (Wikipedia → bios.json, 216 drivers) → `prep.py` (ratings + bios → data.js) → commit diff → Pages auto-deploy.
+- **What it does:** `update.py` (f1db → ratings.json, with GITHUB_TOKEN auth) → `bio.py` (Wikipedia → bios.json, 216 drivers) → `prep.py` (ratings + bios → data.js) → `racelog.py` (per-race log → races.js) → commit diff → Pages auto-deploy.
 - **Note:** bio.py runs in CI because the local IP gets Wikipedia-throttled. The Actions runner has a separate IP.
 
 ## Known issues / next steps
 
 - **No telemetry** for 1990–2018 (data does not exist publicly in structured form). FastF1 / OpenF1 can add 2018+ lap telemetry as a separate layer.
-- **Sprint races** are in the DB but not yet a leaderboard.
-- **Bio coverage** is partial (104/216 after two CI runs) and tops up ~40 drivers per weekly run; drivers without a cached bio simply omit the section.
+- **Bio coverage** is partial (~170/216 on the live site; CI tops up ~40 drivers per weekly run); drivers without a cached bio simply omit the section.
 - **JSON API** could be exposed via GitHub Pages + a static JSON endpoint (already there as `ratings.json`) or a serverless function.
 - **f1db release lag** — ratings track f1db, not live F1. Between releases the site is static.
+- **Races tab** currently lists the most recent season by default; a "browse by era" view could be added later if wanted.
 
 ## Files
 
 | File | Role |
 |---|---|
-| `index.html` | static site (all UI) |
-| `data.js` | trimmed driver + car data (620KB) |
-| `ratings.json` | full model output (1.1MB) |
+| `index.html` | static site (all UI, incl. Races tab + race log) |
+| `data.js` | trimmed driver + car data (620 KB) |
+| `races.js` | per-race result log, 685 GP + 30 sprints (~100 KB gzip) |
+| `ratings.json` | full model output (1.1 MB) |
 | `model.py` | fit pipeline |
 | `prep.py` | trim model output → `data.js` |
-| `update.py` | f1db fetch + rebuild |
+| `racelog.py` | export per-race log → `races.js` (from the same f1db release) |
+| `update.py` | f1db fetch + rebuild (model + race log) |
 | `bio.py` | Wikipedia bio scraper (karting, WEC, GT, MotoGP, Dakar) |
 | `check.py` | self-check: page/payload contract + run invariants (CI gate) |
 | `bios.json` | cached driver bios (committed, regenerated weekly) |
