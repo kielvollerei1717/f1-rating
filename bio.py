@@ -22,7 +22,7 @@ cache = json.load(open(CACHE)) if os.path.exists(CACHE) and not FORCE else {}
 # only fetch drivers that matter for the page: top-60 OVR + all rookies/active
 by_rank = sorted(DRIVERS['drivers'], key=lambda x: x.get('ovr', 0), reverse=True)
 top60 = {d['id'] for d in by_rank[:60]}
-active = {d['id'] for d in by_rank if d.get('career_last') or 0 >= 2024}
+active = {d['id'] for d in by_rank if (d.get('career_last') or 0) >= 2024}
 PRIORITY = sorted(top60 | active)
 others = [d['id'] for d in DRIVERS['drivers'] if d['id'] not in PRIORITY]
 queue = PRIORITY + others

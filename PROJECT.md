@@ -1,6 +1,6 @@
 # F1 Driver Ratings — Project Log
 
-Data-driven driver & constructor ratings for F1 1990–2026. Built from race results only, no expert votes.
+Data-driven driver & constructor ratings for F1 **1950–2026**. Built from race results only, no expert votes.
 
 **Live:** https://kielvollerei1717.github.io/f1-rating/
 **Repo:** https://github.com/kielvollerei1717/f1-rating
@@ -10,24 +10,27 @@ Data-driven driver & constructor ratings for F1 1990–2026. Built from race res
 | Component | State |
 |---|---|
 | Model (Bradley–Terry fit) | ✅ done |
-| 216 drivers + 424 car-seasons | ✅ done |
+| 695 drivers + 947 car-seasons (1950–2026) | ✅ done |
 | Static site | ✅ done |
 | GitHub Pages + auto-update | ✅ live |
 | Weekly auto re-fit (f1db release) | ✅ scheduled |
 | Telemetry integration | ❌ not available for this span (no structured public data before 2018) |
-| Driver bio (karting / WEC / GT / MotoGP / Dakar) | ✅ done (Wikipedia cache, 172 on live, rest via CI) |
+| Driver bio (karting / WEC / GT / MotoGP / Dakar) | ✅ done (Wikipedia cache; rest via CI) |
 | Auto-update ~2 days after race day | ✅ scheduled (Mon 09:00 UTC) |
 | Per-race log (grid, gap, pits, FL, DNF cause) | ✅ done — driver card + Races tab |
 | Sprint-race results & per-driver sprint record | ✅ done |
+| Full F1 history 1950+ (all-time ratings) | ✅ done |
 | Fastest-lap leaderboard | ⏳ not yet |
 | Public JSON API endpoint | ⏳ not yet |
 
 ## Data
 
-- **Source:** [f1db](https://github.com/f1db/f1db) SQLite, latest release `v2026.20.0` (9 Nov 2026). 74MB, 31 tables.
-- **Window:** every classified race finish 1990–2026. **686 races** (689 in the DB; 3 have no RACE_RESULT rows). **216 distinct drivers**, **424 car-seasons**.
-- **Cross-checked** 2026 race count and driver list against the Jolpica/Ergast API: race counts match exactly (688=688); driver coverage is a superset (f1db includes test-driver entries that Jolpica excludes).
-- **No telemetry.** f1db has no speed/throttle/brake/gear/sector columns anywhere in the schema. Fastest-lap time is the finest public granularity available; treated as a race outcome, not as a performance input.
+- **Source:** [f1db](https://github.com/f1db/f1db) SQLite, latest release `v2026.22.0`. 1,160 races, 695 drivers, 947 car-seasons.
+- **Window:** every classified race start **1950–2026** (the whole F1 World Championship).
+- **What a "start" is:** a row with a grid or laps. DNQ / DNPQ / DNS rows (~1,600) are entries, not starts — counting them inflated careers (Tarquini 78 "starts" → 38 real).
+- **Shared drives** (driver took over a teammate's car, 89 cases almost all pre-1960): kept as one row per driver, the position they are credited with.
+- **Indianapolis 500 (1950–60) excluded** from the model and the log: it counted for the championship but was run to USAC rules with roadsters, and 103 of its entrants never drove an F1 car.
+- **No telemetry** in this span. Fastest-lap time is the finest public granularity; treated as a race outcome, not a performance input.
 
 ## Model
 
@@ -37,9 +40,9 @@ Pairwise Bradley–Terry (Elo family). Every race finish is a duel against every
 logit P(i beats j) = (driver_i − driver_j) + (car_i − car_j)
 ```
 
-Car effect cancels inside a team, so teammate duels isolate driver skill; cross-team results isolate car strength. Two parameters per driver (skill) plus one per `(constructor, year)` (car). Fit with Adam over **83,643 duels**; calibrated priors `N(0, 0.65²)` on skill and `N(0, 0.50²)` on car; converged logloss **0.392** (written to `ratings.json`, printed on the Method tab).
+Car effect cancels inside a team, so teammate duels isolate driver skill; cross-team results isolate car strength. Joint fit over **115,746 duels**; calibrated priors `N(0, 0.65²)` skill, `N(0, 0.50²)` car; converged logloss **0.415** (written to `ratings.json`, printed on the Method tab).
 
-Era-fairness: every driver's skill is also measured as a **z-score against the field of their own seasons**, so a 1992 Williams driver and a 2026 Mercedes driver are judged against their own peers, not against each other.
+Era-fairness: every driver's skill is also measured as a **z-score against the field of their own seasons**, so a 1955 Maserati driver and a 2026 Red Bull driver are judged against their own peers, not against each other.
 
 ### OVR formula (0–100)
 
@@ -59,15 +62,15 @@ Deliberately absent: career length, start count, season count. Volume is not a r
 
 ### Provisional flag
 
-`PROV` badge when `<10 starts` (small sample) or debut in the last two seasons (early career). It is a caution, not a penalty. 42 of 216 flagged.
+`PROV` badge when `<10 starts` (small sample) or debut in the last two seasons (early career). It is a caution, not a penalty. 354 of 695 flagged.
 
 ## What's on the page
 
-- **Drivers** tab — 216 cards, sortable (career/peak/Elo/wins/titles/starts/points), filter by decade, nation, search. Each row shows career points and the era-fair yearly share. Click a card: season trajectory (toggle **skill / % of champion points**), rating & machinery, consistency, **honours & rates** (titles, best WDC, win/podium/pole rate, overtaking), a **season-by-season points table**, **sprint record** (2021+), style tags, full H2H vs every teammate (quali + race split), full career record incl. pre-1990, a **race log** (every grand prix, newest first: grid, places gained, gap, pit stops, fastest lap, retirement cause — click a row to open that race) and a **season form** table aggregated from the same log. **VS button** on each card jumps to the compare tab with that driver pre-loaded.
-- **Races** tab — all 687 grands prix 1990–2026, newest first, searchable and filterable by season. Each row shows the podium; open it for the full classification (position, grid, places gained, gap, points, pit stops, retirement cause) and, on sprint weekends, the sprint result. Clicking a driver name opens their card.
-- **Cars** tab — all 424 constructor-seasons, searchable/filterable, unclassified ones (Simtek 1994, Forti 1995–96, Minardi 1996–98, …) marked **NC**.
-- **VS** tab — pick any two drivers (or use a card's VS button). Side-by-side rating, peak, car, excess, consistency, points, confidence, full record, style tags, and head-to-head if they were teammates. Winner of each metric highlighted.
-- **Seasons** tab — one year’s field, ranked by championship position, car-adjusted skill or points, plus that season’s machinery.
+- **Drivers** tab — 695 cards, sortable (career/peak/Elo/wins/titles/starts/points), filter by decade (1950s–2020s), nation, search. Each row shows career points and the era-fair yearly share. Click a card: season trajectory, rating & machinery, consistency, **honours & rates**, a **per-season points table**, **sprint record** (2021+), style tags, full H2H vs every teammate, full career record, a **race log** (every grand prix, newest first: grid, places gained, gap, pit stops, fastest lap, retirement cause — click a row to open that race) and a **season form** table aggregated from the same log. **VS button** on each card.
+- **Races** tab — all 1,160 grands prix 1950–2026, newest first, searchable and filterable by season. Each row shows the podium; open for the full classification and, on sprint weekends, the sprint result. Clicking a driver name opens their card.
+- **Cars** tab — all 947 constructor-seasons, searchable/filterable, unclassified ones (Simtek 1994, Forti 1995–96, Minardi 1996–98, …) marked **NC**.
+- **VS** tab — pick any two drivers (or use a card's VS button). Side-by-side rating, peak, car, excess, consistency, points, confidence, full record, style tags, and head-to-head if they were teammates.
+- **Seasons** tab — one year's field, ranked by championship position, car-adjusted skill or points, plus that season's machinery.
 - **Method** tab — what each column means, what does *not* decide the ranking, who is rated, limits, source.
 
 ## Navigation
@@ -78,27 +81,27 @@ Keyboard: `1`–`6` switch tabs, `/` focus search, `Esc` close detail. Theme but
 
 ## Key results (as of last run)
 
-Top career OVR:
+Top career OVR (all-time, 1950–2026):
 
-1. Verstappen 98.0
-2. Prost 96.1
-3. Alonso 96.1
-4. Leclerc 95.6
-5. Norris 95.5
-6. Schumacher 95.5
-7. Rosberg 93.9
-8. Russell 93.8
-9. Hamilton 92.8
-10. Sainz 92.7
+1. Fangio 98.0
+2. Verstappen 97.7
+3. Clark 97.5
+4. Stewart 97.0
+5. Ascari 96.9
+6. Alonso 96.6
+7. Prost 96.4
+8. Schumacher 96.4
+9. Farina 96.4
+10. Perin 95.9
 
-Top car: 2011 Red Bull (Elo 2047).
-Bottom: pay-driver era backmarkers (Chilton, Belmondo, Rosset, Dalmas, Grouillard) — expected, sanity check passes.
+Top car: 2011 Red Bull (Elo 2049).
+Bottom: pay-driver era backmarkers (Charlton, Seidel, De Villota, Niemann) — expected, sanity check passes.
 
 ## Run locally
 
 ```
 pip install -r requirements.txt
-python update.py       # downloads latest f1db, re-fits, regenerates data.js
+python update.py       # downloads latest f1db, re-fits, regenerates data.js + races.js
 start index.html       # or python -m http.server
 ```
 
@@ -108,26 +111,26 @@ start index.html       # or python -m http.server
 
 - **Schedule:** Mondays 09:00 UTC — ~2 days after the Sunday race weekend, giving FIA time to post penalties and the official classification to f1db.
 - **Manual:** GitHub → *Actions* → *Run workflow*.
-- **What it does:** `update.py` (f1db → ratings.json, with GITHUB_TOKEN auth) → `bio.py` (Wikipedia → bios.json, 216 drivers) → `prep.py` (ratings + bios → data.js) → `racelog.py` (per-race log → races.js) → commit diff → Pages auto-deploy.
+- **What it does:** `update.py` (f1db → ratings.json, with GITHUB_TOKEN auth) → `bio.py` (Wikipedia → bios.json, 695 drivers) → `prep.py` (ratings + bios → data.js) → `racelog.py` (per-race log → races.js) → commit diff → Pages auto-deploy.
 - **Note:** bio.py runs in CI because the local IP gets Wikipedia-throttled. The Actions runner has a separate IP.
 
 ## Known issues / next steps
 
 - **No telemetry** for 1990–2018 (data does not exist publicly in structured form). FastF1 / OpenF1 can add 2018+ lap telemetry as a separate layer.
-- **Bio coverage** is partial (~170/216 on the live site; CI tops up ~40 drivers per weekly run); drivers without a cached bio simply omit the section.
+- **Bio coverage** is partial on the live site; CI tops up ~40 drivers per weekly run.
 - **JSON API** could be exposed via GitHub Pages + a static JSON endpoint (already there as `ratings.json`) or a serverless function.
 - **f1db release lag** — ratings track f1db, not live F1. Between releases the site is static.
-- **Races tab** currently lists the most recent season by default; a "browse by era" view could be added later if wanted.
+- **Pre-1994 race log** — gaps and pit-stop counts are sparse; cells stay blank rather than being guessed.
 
 ## Files
 
 | File | Role |
 |---|---|
 | `index.html` | static site (all UI, incl. Races tab + race log) |
-| `data.js` | trimmed driver + car data (620 KB) |
-| `races.js` | per-race result log, 685 GP + 30 sprints (~100 KB gzip) |
-| `ratings.json` | full model output (1.1 MB) |
-| `model.py` | fit pipeline |
+| `data.js` | trimmed driver + car data (1.6 MB) |
+| `races.js` | per-race result log, 1,160 GP + 30 sprints (~115 KB gzip) |
+| `ratings.json` | full model output (~1.3 MB) |
+| `model.py` | fit pipeline (1950–2026) |
 | `prep.py` | trim model output → `data.js` |
 | `racelog.py` | export per-race log → `races.js` (from the same f1db release) |
 | `update.py` | f1db fetch + rebuild (model + race log) |

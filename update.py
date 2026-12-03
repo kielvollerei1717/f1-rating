@@ -38,6 +38,7 @@ with tempfile.TemporaryDirectory() as tmp:
     with zipfile.ZipFile(zpath) as z:
         z.extractall(tmp)
     db = os.path.join(tmp, 'f1db.db')
+    # the whole window (1950-2026) is refit each run: one model, one era scale
     subprocess.check_call([sys.executable, 'model.py', db, 'ratings.json'])
     # the per-race log comes from the same db, so the two payloads cannot drift
     subprocess.check_call([sys.executable, 'racelog.py', db, 'races.js'])

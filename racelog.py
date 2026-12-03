@@ -13,17 +13,21 @@ import json, os, re, sqlite3, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = sys.argv[1] if len(sys.argv) > 1 else r'C:\Users\kielz\f1db-data\x\f1db.db'
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'races.js')
-Y0, Y1 = 1990, 2026
+Y0, Y1 = 1950, 2026
+# see model.py: the 1950-60 Indianapolis 500 was a USAC roadster race, not an F1 one,
+# and a row with no grid and no laps is a DNQ/DNPQ/DNS - an entry, never a start.
+INDY = "and r.grand_prix_id <> 'indianapolis'"
+START = "and (d.race_grid_position_number is not null or d.race_laps is not null)"
 
 con = sqlite3.connect(DB)
 cur = con.cursor()
 
 drivers = sorted({r[0] for r in cur.execute(
-    """select d.driver_id from race_data d join race r on r.id=d.race_id
-       where d.type='RACE_RESULT' and r.year between ? and ?""", (Y0, Y1))})
+    f"""select d.driver_id from race_data d join race r on r.id=d.race_id
+       where d.type='RACE_RESULT' and r.year between ? and ? {INDY} {START}""", (Y0, Y1))})
 cons = sorted({r[0] for r in cur.execute(
-    """select d.constructor_id from race_data d join race r on r.id=d.race_id
-       where d.type='RACE_RESULT' and r.year between ? and ?""", (Y0, Y1))})
+    f"""select d.constructor_id from race_data d join race r on r.id=d.race_id
+       where d.type='RACE_RESULT' and r.year between ? and ? {INDY} {START}""", (Y0, Y1))})
 DI = {k: i for i, k in enumerate(drivers)}
 CI = {k: i for i, k in enumerate(cons)}
 
@@ -58,15 +62,26 @@ def reason(s):
 
 
 races = {}
+best = {}
+seen = set()
 for r in cur.execute(
-        """select d.race_id, r.year, r.round, r.date, r.grand_prix_id,
+        f"""select d.race_id, r.year, r.round, r.date, r.grand_prix_id,
                   d.driver_id, d.constructor_id, d.position_number, d.position_text,
                   d.race_grid_position_number, d.race_positions_gained, d.race_gap,
                   d.race_gap_laps, d.race_points, d.race_fastest_lap, d.race_pit_stops,
                   d.race_reason_retired
            from race_data d join race r on r.id=d.race_id
-           where d.type='RACE_RESULT' and r.year between ? and ?
+           where d.type='RACE_RESULT' and r.year between ? and ? {INDY} {START}
            order by r.year, r.round, d.position_display_order""", (Y0, Y1)):
+    # shared drive: keep the row the driver is credited with (see model.py)
+    k = (r[0], r[5])
+    rank = (r[7] is None, r[9] is None)
+    if k in best and best[k] <= rank:
+        continue
+    best[k] = rank
+    if k in seen:
+        races[r[0]]['o'] = [e for e in races[r[0]]['o'] if e[0] != DI[r[5]]]
+    seen.add(k)
     e = races.setdefault(r[0], {'id': r[0], 'y': r[1], 'rd': r[2], 'd': r[3], 'gp': r[4], 'o': []})
     # position_number is the classified finish; null => retired or unclassified.
     # position_text then carries DNF / DSQ / a number (ran, not classified) / 'NC'.
@@ -88,11 +103,11 @@ for r in cur.execute(
 # sprints: same shape, its own list so the main log stays a single format
 sprints = {}
 for r in cur.execute(
-        """select d.race_id, d.driver_id, d.constructor_id, d.position_number,
+        f"""select d.race_id, d.driver_id, d.constructor_id, d.position_number,
                   d.position_text, d.race_grid_position_number, d.race_points,
                   d.race_reason_retired
            from race_data d join race r on r.id=d.race_id
-           where d.type='SPRINT_RACE_RESULT' and r.year between ? and ?
+           where d.type='SPRINT_RACE_RESULT' and r.year between ? and ? {INDY} {START}
            order by r.year, r.round, d.position_display_order""", (Y0, Y1)):
     e = sprints.setdefault(r[0], [])
     pos, txt = r[3], (r[4] or '').strip()

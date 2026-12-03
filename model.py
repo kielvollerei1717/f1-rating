@@ -1,4 +1,4 @@
-"""F1 1990-2026 driver / constructor rating model.
+"""F1 1950-2026 driver / constructor rating model.
 
 Pairwise Bradley-Terry fit:  logit P(i beats j) = d_i - d_j + c_i - c_j
   d = driver skill, c = car strength per (constructor, year).
@@ -12,21 +12,43 @@ import numpy as np
 
 DB = sys.argv[1] if len(sys.argv) > 1 else r'C:\Users\kielz\f1db-data\x\f1db.db'
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'ratings.json'
-Y0, Y1 = 1990, 2026
+Y0, Y1 = 1950, 2026
 MIN_STARTS = 10
 
 con = sqlite3.connect(DB)
 cur = con.cursor()
 
-rows = cur.execute("""
+# The 1950-60 Indianapolis 500 counted for the World Championship but was run to
+# AAA/USAC rules with roadsters - a different sport, not an F1 race. 103 of its
+# entrants never drove an F1 car anywhere else, and its teams (Kurtis Kraft,
+# Watson, Epperly, ...) never entered a grand prix. Keeping it would rate those
+# roadster drivers against the F1 field and invent 11 car-seasons. Dropped.
+INDY = "and r.grand_prix_id <> 'indianapolis'"
+# f1db's RACE_RESULT includes entries that never took the start: DNQ, DNPQ, DNS
+# (1,600 rows, all with no grid and no laps). Counting those as starts inflated
+# careers badly - Tarquini showed 78 starts for 38 real ones - and put an
+# impossible denominator under finish-rate and podium-rate. A start is a row that
+# reached the grid or completed a lap. Earlier 1990-2026 numbers had the same flaw.
+START = "and (d.race_grid_position_number is not null or d.race_laps is not null)"
+rows = cur.execute(f"""
 select d.race_id, r.year, r.round, r.date, d.driver_id, d.constructor_id,
        d.position_number, d.position_text, d.race_points,
        d.race_grid_position_number, d.race_positions_gained, d.race_fastest_lap,
-       d.race_reason_retired, d.race_laps
+       d.race_reason_retired, d.race_laps, d.race_shared_car
 from race_data d join race r on r.id = d.race_id
-where d.type='RACE_RESULT' and r.year between ? and ?
+where d.type='RACE_RESULT' and r.year between ? and ? {INDY} {START}
 order by r.year, r.round
 """, (Y0, Y1)).fetchall()
+
+# A driver who took over a teammate's car gets a second row for the same race
+# (89 cases before 1960, a handful later). Keep one: the position the driver is
+# actually credited with - Fangio is 2nd at Monza 1956 for the car he took over,
+# not the retirement of his own. Ties fall back to the car he started in.
+def _start_row(r):
+    return (r[6] is None, r[14] or 0, r[13] is None)
+rows = list({(r[0], r[4]): r for r in
+             sorted(rows, key=_start_row)}.values())
+rows.sort(key=lambda r: (r[1], r[2]))
 
 starts_by = {}
 for r in rows:
@@ -123,7 +145,7 @@ agg = {d_: dict(starts=0, wins=0, podiums=0, poles=0, fl=0, points=0.0, dnf=0, m
        for d_ in drivers}
 
 for r in rows:
-    _, yr, rnd, dt, drv, cons, pos, ptxt, pts, grid, gained, fl, ret, laps = r
+    _, yr, rnd, dt, drv, cons, pos, ptxt, pts, grid, gained, fl, ret, laps, _sc = r
     if drv not in agg:
         continue
     a = agg[drv]
@@ -160,10 +182,10 @@ for r in rows:
         a['quali_pos'].append((grid, pos))
 
 # quali head-to-head per driver (all pairs of classified quali, cheap proxy: beat field rate)
-qrows = cur.execute("""
+qrows = cur.execute(f"""
 select r.year, r.round, d.driver_id, d.constructor_id, d.position_number, d.race_id
 from race_data d join race r on r.id=d.race_id
-where d.type='QUALIFYING_RESULT' and r.year between ? and ? and d.position_number is not null
+where d.type='QUALIFYING_RESULT' and r.year between ? and ? and d.position_number is not null {INDY}
 """, (Y0, Y1)).fetchall()
 qrace = {}
 for yr, rnd, drv, cons, qp, rid in qrows:
