@@ -15,9 +15,11 @@ Data-driven driver & constructor ratings for F1 1990–2026. Built from race res
 | GitHub Pages + auto-update | ✅ live |
 | Weekly auto re-fit (f1db release) | ✅ scheduled |
 | Telemetry integration | ❌ not available for this span (no structured public data before 2018) |
-| Driver bio (karting / WEC / GT / MotoGP / Dakar) | ✅ done (Wikipedia cache, 20 seeded, rest via CI) |
+| Driver bio (karting / WEC / GT / MotoGP / Dakar) | ✅ done (Wikipedia cache, 172 on live, rest via CI) |
 | Auto-update ~2 days after race day | ✅ scheduled (Mon 09:00 UTC) |
-| Sprint-race / fastest-lap leaderboards | ⏳ not yet |
+| Per-race log (grid, gap, pits, FL, DNF cause) | ✅ done — driver card + Races tab |
+| Sprint-race results & per-driver sprint record | ✅ done |
+| Fastest-lap leaderboard | ⏳ not yet |
 | Public JSON API endpoint | ⏳ not yet |
 
 ## Data
@@ -61,16 +63,18 @@ Deliberately absent: career length, start count, season count. Volume is not a r
 
 ## What's on the page
 
-- **Drivers** tab — 216 cards, sortable (career/peak/Elo/wins/titles/starts/points), filter by decade, nation, search. Each row shows career points and the era-fair yearly share. Click a card: season trajectory (toggle **skill / % of champion points**), rating & machinery, consistency, **honours & rates** (titles, best WDC, win/podium/pole rate, overtaking), a **season-by-season points table**, style tags, full H2H vs every teammate (quali + race split), full career record incl. pre-1990. **VS button** on each card jumps to the compare tab with that driver pre-loaded.
+- **Drivers** tab — 216 cards, sortable (career/peak/Elo/wins/titles/starts/points), filter by decade, nation, search. Each row shows career points and the era-fair yearly share. Click a card: season trajectory (toggle **skill / % of champion points**), rating & machinery, consistency, **honours & rates** (titles, best WDC, win/podium/pole rate, overtaking), a **season-by-season points table**, **sprint record** (2021+), style tags, full H2H vs every teammate (quali + race split), full career record incl. pre-1990, a **race log** (every grand prix, newest first: grid, places gained, gap, pit stops, fastest lap, retirement cause — click a row to open that race) and a **season form** table aggregated from the same log. **VS button** on each card jumps to the compare tab with that driver pre-loaded.
+- **Races** tab — all 687 grands prix 1990–2026, newest first, searchable and filterable by season. Each row shows the podium; open it for the full classification (position, grid, places gained, gap, points, pit stops, retirement cause) and, on sprint weekends, the sprint result. Clicking a driver name opens their card.
 - **Cars** tab — all 424 constructor-seasons, searchable/filterable, unclassified ones (Simtek 1994, Forti 1995–96, Minardi 1996–98, …) marked **NC**.
 - **VS** tab — pick any two drivers (or use a card's VS button). Side-by-side rating, peak, car, excess, consistency, points, confidence, full record, style tags, and head-to-head if they were teammates. Winner of each metric highlighted.
+- **Seasons** tab — one year’s field, ranked by championship position, car-adjusted skill or points, plus that season’s machinery.
 - **Method** tab — what each column means, what does *not* decide the ranking, who is rated, limits, source.
 
 ## Navigation
 
-Keyboard: `1`–`5` switch tabs, `/` focus search, `Esc` close detail. Theme button cycles system → light → dark (persisted in `localStorage`). Share button copies a deep link carrying the current tab, `?v=<driver>` and/or `?y=<season>`.
+Keyboard: `1`–`6` switch tabs, `/` focus search, `Esc` close detail. Theme button cycles system → light → dark (persisted in `localStorage`). Share button copies a deep link carrying the current tab, `?v=<driver>` and/or `?y=<season>`.
 
-**Fully static.** No backend, no build step, no runtime dependency beyond `data.js` and the Google Fonts stylesheet — everything runs in the browser, so GitHub Pages hosting works unchanged.
+**Fully static.** No backend, no build step, no runtime dependency beyond `data.js`, `races.js` and the Google Fonts stylesheet — everything runs in the browser, so GitHub Pages hosting works unchanged.
 
 ## Key results (as of last run)
 

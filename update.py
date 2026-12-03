@@ -39,6 +39,8 @@ with tempfile.TemporaryDirectory() as tmp:
         z.extractall(tmp)
     db = os.path.join(tmp, 'f1db.db')
     subprocess.check_call([sys.executable, 'model.py', db, 'ratings.json'])
+    # the per-race log comes from the same db, so the two payloads cannot drift
+    subprocess.check_call([sys.executable, 'racelog.py', db, 'races.js'])
     # prep.py runs here (ratings only); the workflow re-runs it after bio.py
     # so the committed data.js always has the freshest bios merged in
     subprocess.check_call([sys.executable, 'prep.py'])

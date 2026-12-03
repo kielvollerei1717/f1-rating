@@ -207,6 +207,39 @@ tbody tr:hover td{background:var(--surface-2)}
 .pill.ch{background:var(--accent);color:var(--accent-ink)}
 .earbud{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:7px;vertical-align:0}
 
+/* ---- race log ---- */
+.rl{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.rl .scroll{max-height:340px;overflow-y:auto}
+.rl table{min-width:0;font-size:12px}
+.rl th,.rl td{padding:4px 9px;border-bottom:1px solid var(--line)}
+.rl th{font-size:9.5px;top:0}
+.rl tbody tr:last-child td{border-bottom:0}
+.rl tr.yrrow td{background:var(--surface-2);font:700 11px var(--mono);color:var(--ink-2);position:sticky;top:22px}
+.pos{display:inline-block;min-width:22px;font:700 11.5px var(--mono);text-align:center;border-radius:3px;padding:0 3px}
+.pos.p1{background:color-mix(in srgb,var(--s4) 26%,transparent);color:var(--ink)}
+.pos.p2,.pos.p3{background:color-mix(in srgb,var(--line-strong) 34%,transparent);color:var(--ink)}
+.pos.dnf{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.pos.dq{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.fl{color:var(--s3);font-weight:700}
+.gm{color:var(--good)}
+.gl{color:var(--bad)}
+.gp{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;display:inline-block;vertical-align:bottom}
+.rlmore{margin-top:6px;font:600 11px var(--body);color:var(--accent);background:none;border:0;cursor:pointer;padding:2px 0}
+.rl tbody tr.rc{cursor:pointer}
+.rl tbody tr.rc:hover td{background:var(--surface-2)}
+.rl tbody tr.rc:hover .gp{color:var(--accent);text-decoration:underline}
+.dvlink{cursor:pointer}
+.dvlink:hover{color:var(--accent);text-decoration:underline}
+/* ---- race calendar ---- */
+.rrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 14px;cursor:pointer;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit}
+.rrow:hover{background:var(--surface-2)}
+.rrow .rn{font:700 12px var(--mono);color:var(--muted);text-align:right}
+.rrow .rt{font-family:var(--disp);font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow .rd{font:11px var(--mono);color:var(--muted)}
+.pod{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.pod span{font:11px var(--mono);color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.pod span.w{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.spill{display:inline-block;font:700 8px var(--mono);letter-spacing:.05em;background:var(--s3);color:#04221a;border-radius:3px;padding:0 3px;margin-left:5px;vertical-align:1px}
 /* ---- method ---- */
 .prose{max-width:68ch}
 .sharebtn{margin-left:auto;font:600 11px var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer}
@@ -259,6 +292,8 @@ footer{color:var(--muted);font-size:12.5px;padding:26px 0 0;border-top:1px solid
   .nm{font-size:15px;white-space:normal}
   /* the meta line is too long to ellipsis on a phone — let it take a second line instead of hiding the points */
   .meta{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
+  .rrow .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rrow .rt{white-space:normal}
   .bars{display:none}
   /* no hover on a touch screen: the VS button has to be visible without it */
   .vsbtn{opacity:1}
@@ -271,6 +306,14 @@ footer{color:var(--muted);font-size:12.5px;padding:26px 0 0;border-top:1px solid
   .bar-top h1{order:1;flex-basis:100%}
   .bar-top .sub{order:2;font-size:11.5px}
   .sharebtn{margin-left:0}
+  /* race rows: podium chips drop to their own row instead of being squeezed */
+  .rrow{grid-template-columns:26px minmax(0,1fr)}
+  .rrow .rn{grid-row:1}
+  .rrow .who{grid-column:2}
+  .rrow .right{grid-column:1/-1;justify-content:flex-start;margin-top:4px}
+  .pod{justify-content:flex-start;flex-wrap:wrap}
+  .pod span{font-size:10.5px}
+  .hidem{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 [hidden]{display:none!important}
@@ -282,7 +325,7 @@ footer{color:var(--muted);font-size:12.5px;padding:26px 0 0;border-top:1px solid
 <header class="bar">
   <div class="bar-top">
     <h1>F1 Driver Ratings</h1>
-    <span class="sub">1990 – 2026 · <span id="hdr-n">216</span> drivers · pairwise model</span>
+    <span class="sub">1990 – 2026 · <span id="hdr-n">216</span> drivers · <span id="hdr-r">687</span> races<span class="hidem"> · pairwise model</span></span>
     <div class="hdract">
       <button class="iconbtn" id="theme" title="Toggle light / dark" aria-label="Toggle colour theme">◐</button>
       <button class="sharebtn" id="share" title="Copy shareable link to this view">⧉ Share</button>
@@ -290,13 +333,14 @@ footer{color:var(--muted);font-size:12.5px;padding:26px 0 0;border-top:1px solid
   </div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tab-drivers" aria-selected="true" aria-controls="p-drivers">Drivers</button>
+    <button class="tab" role="tab" id="tab-races" aria-selected="false" aria-controls="p-races">Races</button>
     <button class="tab" role="tab" id="tab-cars" aria-selected="false" aria-controls="p-cars">Cars</button>
     <button class="tab" role="tab" id="tab-vs" aria-selected="false" aria-controls="p-vs">VS</button>
     <button class="tab" role="tab" id="tab-season" aria-selected="false" aria-controls="p-season">Seasons</button>
     <button class="tab" role="tab" id="tab-method" aria-selected="false" aria-controls="p-method">Method</button>
   </div>
   <div class="kbd">
-    <span class="kbdrow"><kbd>1</kbd>–<kbd>5</kbd> tabs</span>
+    <span class="kbdrow"><kbd>1</kbd>–<kbd>6</kbd> tabs</span>
     <span class="kbdrow"><kbd>/</kbd> search</span>
     <span class="kbdrow"><kbd>Esc</kbd> close</span>
   </div>
@@ -333,6 +377,16 @@ footer{color:var(--muted);font-size:12.5px;padding:26px 0 0;border-top:1px solid
     </div>
     <div class="board" id="board"></div>
     <div class="empty" id="nores" hidden>No driver matches those filters.</div>
+  </section>
+
+  <section class="panel" id="p-races" role="tabpanel" aria-labelledby="tab-races" hidden>
+    <div class="controls">
+      <div class="field"><label for="ryear">Season</label><select id="ryear"></select></div>
+      <div class="field"><input id="rq" type="search" placeholder="Search circuit or winner..." aria-label="Search race"></div>
+      <span class="count" id="rcount"></span>
+    </div>
+    <div class="board" id="racelist"></div>
+    <div class="empty" id="rnores" hidden>No race matches.</div>
   </section>
 
   <section class="panel" id="p-cars" role="tabpanel" aria-labelledby="tab-cars" hidden>
@@ -455,6 +509,11 @@ footer{color:var(--muted);font-size:12.5px;padding:26px 0 0;border-top:1px solid
       interval is wide. Two flags drive it — <strong>early career</strong> (debuted in the last two seasons) and
       <strong>small sample</strong> (under 10 starts). The badge is a caution, never a penalty: a rookie is not ranked down
       for being new, only marked as unfinished.</p>
+      <h2>Sprint races</h2>
+      <p>Sprint weekends (2021 on) are listed in the race log too, marked <span class="spill">S</span>. A sprint is
+      not a grand prix start, so it does not enter the rating, the starts count or the championship-position columns;
+      it is kept because it is a real competitive session with its own result and its own two small pots of points
+      (8-7-6-5-4-3-2-1), and a driver's sprint record is part of their record even when the model ignores it.</p>
       <h2>Driving style, from behaviour</h2>
       <p>Style tags are read off measurable behaviour, not reputation: a driver who beats teammates on Saturday more than
       Sunday is tagged a one-lap specialist; the reverse is a race-day racer; average grid-to-flag change marks an
@@ -467,6 +526,8 @@ footer{color:var(--muted);font-size:12.5px;padding:26px 0 0;border-top:1px solid
         <li>Pre-1990 careers appear only through 1990 onward for the rating, and through full career totals for the record.</li>
         <li>Qualifying times exist only from 2006 (before that, a single best lap; from 2006, Q1/Q2/Q3), so Saturday pace
         is measured by grid position across the whole window.</li>
+        <li>The race log only shows what the source records: gap-to-winner and pit-stop counts are missing for many
+        early-1990s entries, and pit stops are absent before 1994. Those cells stay blank rather than being guessed.</li>
         <li>The model reads results, not context: a driver in a bad car beaten by a teammate in the same bad car is judged
         fairly, but a driver asked to run a different strategy or develop a car is not credited for it.</li>
         <li>No telemetry is used, because none exists for this span. Lap-by-lap speed, throttle, brake and sector data
@@ -481,7 +542,7 @@ footer{color:var(--muted);font-size:12.5px;padding:26px 0 0;border-top:1px solid
         <div><dt>Car-seasons</dt><dd id="m-cars">—</dd></div>
         <div><dt>Fit error</dt><dd id="m-ll">—</dd></div>
       </div>
-      <p style="margin-top:14px"><strong>Source:</strong> f1db (community F1 database), release v2026.22.0 · results through the 2026 season.</p>
+      <p style="margin-top:14px"><strong>Source:</strong> f1db (community F1 database), release v2026.21.0 · results through the 2026 season.</p>
     </div>
   </section>
 
@@ -493,11 +554,13 @@ footer{color:var(--muted);font-size:12.5px;padding:26px 0 0;border-top:1px solid
 </div>
 
 <script src="data.js"></script>
+<script src="races.js"></script>
 <script>
 (function(){
 "use strict";
 var D = window.F1DATA;
 if(!D){document.getElementById('board').textContent='Data failed to load.';return;}
+var RX = window.F1RACES || {drivers:[],cons:[],races:[],sprints:{}};
 
 /* ---------- helpers ---------- */
 var ERA=[{y:1990,l:'1990s',c:'--s1'},{y:2000,l:'2000s',c:'--s2'},{y:2010,l:'2010s',c:'--s3'},{y:2020,l:'2020s',c:'--s4'}];
@@ -536,6 +599,7 @@ document.getElementById('m-drivers').textContent = D.n_drivers;
 document.getElementById('m-cars').textContent = D.n_cars;
 if(D.logloss!=null) document.getElementById('m-ll').textContent = Number(D.logloss).toFixed(3);
 document.getElementById('hdr-n').textContent = D.n_drivers;
+document.getElementById('hdr-r').textContent = (D.n_races||688).toLocaleString('en-US');
 (function(){var b=document.getElementById('built');
   if(b&&D.built) b.textContent='Data: '+D.built;})();
 
@@ -745,6 +809,13 @@ function detailHtml(d,pal,col){
       stat('Overtaking',pc(d.gain_rate),'<span>of races gained</span>')+
     '</div>';
   var tags=(d.tags&&d.tags.length)?'<div class="tags">'+d.tags.map(function(t){return '<span class="tag hot">'+esc(t)+'</span>'}).join('')+'</div>':'';
+  /* sprint weekends only exist from 2021; shown only for drivers who raced one */
+  var sp=SP[d.id];
+  var sprintBlock=(sp&&sp.n)?'<div class="sub-h" style="margin-top:14px"><span>Sprint races</span>'+
+    '<span class="mono" style="font-weight:500">'+sp.n+' starts · 2021 on</span></div>'+
+    '<div class="sg"><div><dt>Sprint wins</dt><dd>'+sp.w+' <span>of '+sp.n+'</span></dd></div>'+
+    stat('Sprint podiums',sp.p)+stat('Sprint points',nf(sp.pts,1))+
+    stat('Sprint DNF',sp.dnf)+'</div>':'';
   var note='';
   if(d.provisional) note='<div class="note">'+(d.is_rookie?'Early career —':'Small sample —')+
     ' only '+d.starts+' starts, so this rating is provisional and carries wide error bars. Not a penalty, a caution.</div>';
@@ -792,9 +863,11 @@ function detailHtml(d,pal,col){
         '<div class="legend"><span><i style="background:'+col+'"></i>'+(pctChart?'% of champion points':'season skill')+'</span><span><i style="background:'+pal.accent+'"></i>champion season</span><span>'+(pctChart?'100% = matched the champion that year':'higher = further ahead of the field')+'</span></div>'+
       '</div>'+
       '<div class="sub-h" style="margin-top:16px"><span>Rating and machinery</span></div>'+
-      core+consBg+tags+note+hon+
+      core+consBg+tags+note+sprintBlock+hon+
       '<div style="margin-top:14px">'+ptsBlock+'</div>'+
       '<div style="margin-top:14px"><div class="sub-h"><span>Full career record (incl. pre-1990)</span></div>'+rec+born+'</div>'+
+      raceLogHtml(d)+
+      seasonLog(d)+
       (d.bio?bioHtml(d.bio):'')+
     '</div>'+
     '<div>'+
@@ -835,6 +908,115 @@ function cleanWt(s){
     .trim();
 }
 
+/* ---------- race log: the runs behind the record ---------- */
+/* driver id -> [{r, e, s}]: r indexes RX.races, e is the race entry (or null),
+   s the sprint entry (or null). Built once from races.js.
+   Race entry:   [drv, cons, pos, grid, gain, gap, pts, fl, pit, status, cause]
+   Sprint entry: [drv, cons, pos, grid, pts, status, scored]
+   Nothing here feeds the model; it is the same results at race granularity. */
+var SP={};   /* driver id -> sprint aggregate, filled by the LOG builder below */
+var LOG=(function(){
+  var L={};
+  function push(id,rec){ (L[id]=L[id]||[]).push(rec) }
+  RX.races.forEach(function(r,i){
+    var sprint=RX.sprints[r[0]]||null;
+    r[5].forEach(function(e){ push(RX.drivers[e[0]],{r:i,e:e,s:null}) });
+    if(sprint) sprint.forEach(function(s){
+      var rid=RX.drivers[s[0]];
+      push(rid,{r:i,e:null,s:s});
+      var a=SP[rid]=SP[rid]||{n:0,w:0,p:0,pts:0,dnf:0}; a.n++;
+      if(typeof s[2]==='number'){ if(s[2]===1)a.w++; if(s[2]<=3)a.p++; } else a.dnf++;
+      if(s[4])a.pts+=s[4];
+    });
+  });
+  Object.keys(L).forEach(function(k){ L[k].sort(function(a,b){return a.r-b.r}) });
+  return L;
+})();
+/* a finish position is a number; anything else is a status ('DNF','DSQ','NC') */
+function statusOf(e){ return typeof e[2]==='number'?'':(e[9]||'DNF') }
+function posCls(e){
+  var t=statusOf(e);
+  if(!t) return e[2]===1?'p1':(e[2]<=3?'p2':'');
+  return /DQ|DSQ|EX/.test(t)?'dq':'dnf';
+}
+function posTxt(e){
+  var t=statusOf(e);
+  return t?(/^DNF/.test(t)?'R':(t.length>9?t.slice(0,9):t)):String(e[2]);
+}
+function shortGP(id){return String(id||'').replace(/-/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase()})}
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function niceDate(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?(+m[3])+' '+MON[+m[2]-1]+' '+m[1]:''}
+function dash(v){return v==null||v===''?'—':v}
+function raceLogHtml(d){
+  var log=LOG[d.id]||[];
+  if(!log.length) return '';
+  var shown=state.rlog||40;
+  var rows='';
+  log.slice().reverse().slice(0,shown).forEach(function(x){
+    var R=RX.races[x.r], sp=x.s, e=sp||x.e, y=R[2], rd=R[1], gp=R[3];
+    var pos=posTxt(e), cls=posCls(e);
+    var grid=e[3], gain=sp?null:e[4], gapv=sp?null:e[5], pts=sp?sp[4]:e[6];
+    var fl=sp?0:e[7], pits=sp?null:e[8], cause=sp?null:e[10];
+    var stt=sp?String(e[5]||''):String(e[9]||'');
+    var gapTxt=sp?'':(gapv===0?'—':(gapv<0?(-gapv)+'L':'+'+(gapv/1000).toFixed(1)));
+    var gapCls=(sp||!gapv)?'':(gapv<0?'gl':'gm');
+    var gainTxt=gain==null?'':(gain>0?'<span class="gm">+'+gain+'</span>':(gain<0?'<span class="gl">'+gain+'</span>':'0'));
+    var causeTxt=sp?(pts!=null?'':'DNF'):(cause||stt);
+    rows+='<tr class="rc" data-rid="'+R[0]+'">'+
+      '<td class="num">'+nf(y)+'</td>'+
+      '<td><span class="gp" title="Click to open this race">'+esc(shortGP(gp))+'</span>'+
+        (sp?'<span class="spill">S</span>':'')+'</td>'+
+      '<td class="num" style="color:var(--muted)">R'+nf(rd)+'</td>'+
+      '<td><span class="pos '+cls+'"'+(causeTxt?' title="'+esc(causeTxt)+'"':'')+'>'+esc(pos)+'</span></td>'+
+      '<td class="num" style="color:var(--muted)">'+dash(grid)+'</td>'+
+      '<td class="num">'+gainTxt+'</td>'+
+      '<td class="num '+gapCls+'">'+gapTxt+'</td>'+
+      '<td class="num">'+(pts?nf(pts):'')+'</td>'+
+      '<td class="num">'+(fl?'<span class="fl" title="Fastest lap">FL</span>':'')+'</td>'+
+      '<td class="num" style="color:var(--muted)">'+dash(pits)+'</td>'+
+      '<td style="color:var(--muted);font-size:10.5px">'+esc(causeTxt||'')+'</td>'+
+    '</tr>';
+  });
+  var h='<div class="sub-h" style="margin-top:14px"><span>Race log</span>'+
+    '<span class="mono" style="font-weight:500">'+log.length+' starts · newest first</span></div>'+
+    '<div class="rl scroll"><table><thead><tr>'+
+    '<th class="num">Yr</th><th>Grand Prix</th><th class="num">Rd</th><th class="num">Fin</th>'+
+    '<th class="num">Grid</th><th class="num">+/−</th><th class="num">Gap</th><th class="num">Pts</th>'+
+    '<th class="num">FL</th><th class="num">Pit</th><th>Cause</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  if(log.length>shown)
+    h+='<button class="rlmore" data-more="1">Show all '+log.length+' races ↓</button>';
+  h+='<p class="mini" style="margin-top:6px;display:block;line-height:1.5">Gap = to the winner (+s), '+
+     '<span class="gl">2L</span> = two laps down. Grid and +/− are the start position and places gained by the flag. '+
+     'A <span class="spill">S</span> row is a sprint, which does not count as a grand prix start. Click a row for the full race.</p>';
+  return h;
+}
+
+/* ---------- season form, aggregated from the same log ---------- */
+function seasonLog(d){
+  var log=LOG[d.id]||[]; if(log.length<2) return '';
+  var by={};
+  log.forEach(function(x){
+    var y=RX.races[x.r][2], e=x.s||x.e;
+    var o=by[y]=by[y]||{y:y,n:0,w:0,p:0,fl:0,gain:0,gainN:0,dnf:0,best:99};
+    o.n++;
+    if(typeof e[2]==='number'){ if(e[2]<o.best)o.best=e[2]; if(e[2]===1)o.w++; if(e[2]<=3)o.p++; }
+    else o.dnf++;
+    if(!x.s){ if(e[7])o.fl++; if(e[4]!=null){o.gain+=e[4];o.gainN++;} }
+  });
+  var rows=Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return b.y-a.y}).map(function(o){
+    var g=o.gainN?'<span class="'+(o.gain>0?'gm':(o.gain<0?'gl':''))+'">'+nf(o.gain/o.gainN,2)+'</span>':'—';
+    return '<tr><td>'+o.y+'</td><td class="num">'+o.n+'</td>'+
+      '<td class="num">'+(o.best<99?'<span class="pos '+(o.best===1?'p1':(o.best<=3?'p2':''))+'">'+o.best+'</span>':'—')+'</td>'+
+      '<td class="num">'+o.w+'</td><td class="num">'+o.p+'</td><td class="num">'+o.fl+'</td>'+
+      '<td class="num">'+o.dnf+'</td><td class="num">'+g+'</td></tr>';
+  }).join('');
+  return '<div class="sub-h" style="margin-top:14px"><span>Season form, from the log</span>'+
+    '<span class="mono" style="font-weight:500">best finish · avg places gained</span></div>'+
+    '<div class="rl scroll" style="max-height:none"><table><thead><tr><th>Season</th><th class="num">Races</th>'+
+    '<th class="num">Best</th><th class="num">W</th><th class="num">Pod</th><th class="num">FL</th>'+
+    '<th class="num">DNF</th><th class="num">Grid±</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
 /* ---------- render ---------- */
 function render(){
   var pal=palette();
@@ -851,6 +1033,7 @@ $board.addEventListener('click',function(e){
   var b=e.target.closest('.row'); if(!b) return;
   var id=b.getAttribute('data-id');
   state.open = state.open===id?null:id;
+  state.rlog=40;
   render();
   if(state.open){var el=$board.querySelector('.card.open'); if(el) el.scrollIntoView({block:'nearest'});}
 });
@@ -860,6 +1043,8 @@ $board.addEventListener('keydown',function(e){
   e.preventDefault(); b.click();
 });
 $board.addEventListener('click',function(e){
+  var m=e.target.closest('.rlmore'); if(m){state.rlog=1e9;render();return;}
+  var rc=e.target.closest('tr.rc'); if(rc){openRace(Number(rc.getAttribute('data-rid')));return;}
   var t=e.target.closest('.toggle button'); if(!t) return;
   state.chart=t.getAttribute('data-chart');
   render();
@@ -1092,15 +1277,120 @@ $board.addEventListener('click',function(e){
   render();
 })();
 
+/* ---------- Races tab: the calendar, newest first ---------- */
+var openRace=function(){};   /* assigned below; the driver race log jumps through it */
+(function(){
+  var $yr=document.getElementById('ryear'), $q=document.getElementById('rq'),
+      $list=document.getElementById('racelist'), $cnt=document.getElementById('rcount'),
+      $nores=document.getElementById('rnores');
+  var years={}; RX.races.forEach(function(r){years[r[2]]=(years[r[2]]||0)+1});
+  var ys=Object.keys(years).map(Number).sort(function(a,b){return b-a});
+  $yr.innerHTML=ys.map(function(y){return '<option value="'+y+'">'+y+' ('+years[y]+')</option>'}).join('');
+  var openId=null;
+
+  function render(){
+    var y=$yr.value, q=($q.value||'').trim().toLowerCase();
+    var list=RX.races.filter(function(r){
+      if(y&&String(r[2])!==y) return false;
+      if(q) return (r[3]+' '+r[2]).toLowerCase().indexOf(q)>=0;
+      return true;
+    }).slice().sort(function(a,b){return a[2]-b[2]||a[1]-b[1]});
+    $cnt.textContent=list.length+' of '+RX.races.length+' races';
+    $nores.hidden=list.length>0;
+    $list.innerHTML=list.map(function(r){
+      var open=openId===r[0], sp=RX.sprints[r[0]];
+      var pod=r[5].slice(0,3).map(function(e){
+        return '<span class="'+(e[2]===1?'w':'')+'">'+esc(disp(RX.drivers[e[0]]))+'</span>';
+      }).join('');
+      var h='<article class="card'+(open?' open':'')+'" data-rid="'+r[0]+'">'+
+        '<div class="row rrow" role="button" tabindex="0" data-rid="'+r[0]+'" aria-expanded="'+open+'">'+
+          '<span class="rn">R'+nf(r[1])+'</span>'+
+          '<span class="who"><span class="nm">'+esc(shortGP(r[3]))+
+            (sp?'<span class="spill" title="Sprint weekend">SPRINT</span>':'')+'</span>'+
+            '<span class="meta">'+nf(r[2])+' · '+niceDate(r[4])+' · '+r[5].length+' classified</span></span>'+
+          '<span class="right"><span class="pod">'+pod+'</span></span>'+
+        '</div>';
+      if(open){
+        h+='<div class="detail" style="grid-template-columns:1fr">'+
+          '<div class="rl scroll"><table><thead><tr><th class="num">Pos</th><th>Driver</th><th>Team</th>'+
+          '<th class="num">Grid</th><th class="num">+/−</th><th class="num">Gap</th><th class="num">Pts</th>'+
+          '<th class="num">Pit</th><th>Cause</th></tr></thead><tbody>'+
+          r[5].map(function(e){
+            var pos=posTxt(e), cls=posCls(e), gapv=e[5];
+            var gTxt=gapv===0?'—':(gapv<0?(-gapv)+'L':'+'+(gapv/1000).toFixed(1));
+            var gCls=gapv===0?'':(gapv<0?'gl':'gm'), g=e[4];
+            var cause=e[10], st=e[9];
+            var finCls=typeof e[2]==='number'?'':(st?'dnf':'dq');
+            return '<tr><td><span class="pos '+finCls+'"'+(cause?' title="'+esc(cause)+'"':'')+'>'+esc(pos)+'</span></td>'+
+              '<td class="dvlink" data-drv="'+esc(RX.drivers[e[0]])+'" title="Open this driver">'+esc(disp(RX.drivers[e[0]]))+(e[7]?' <span class="fl" title="Fastest lap">FL</span>':'')+'</td>'+
+              '<td style="color:var(--muted)">'+esc(disp(RX.cons[e[1]]))+'</td>'+
+              '<td class="num" style="color:var(--muted)">'+dash(e[3])+'</td>'+
+              '<td class="num">'+(g==null?'':(g>0?'<span class="gm">+'+g+'</span>':(g<0?'<span class="gl">'+g+'</span>':'0')))+'</td>'+
+              '<td class="num '+gCls+'">'+gTxt+'</td>'+
+              '<td class="num">'+(e[6]?nf(e[6]):'')+'</td>'+
+              '<td class="num" style="color:var(--muted)">'+dash(e[8])+'</td>'+
+              '<td style="color:var(--muted);font-size:10.5px">'+esc(cause||(st&&/DQ/.test(st)?st:''))+'</td></tr>';
+          }).join('')+'</tbody></table></div>'+
+          (sp?'<div class="sub-h"><span>Sprint</span></div><div class="rl scroll" style="max-height:none"><table><thead><tr>'+
+            '<th class="num">Pos</th><th>Driver</th><th class="num">Grid</th><th class="num">Pts</th></tr></thead><tbody>'+
+            sp.map(function(s){
+              return '<tr><td><span class="pos '+posCls(s)+'">'+esc(posTxt(s))+'</span></td>'+
+                '<td class="dvlink" data-drv="'+esc(RX.drivers[s[0]])+'" title="Open this driver">'+esc(disp(RX.drivers[s[0]]))+'</td>'+
+                '<td class="num" style="color:var(--muted)">'+dash(s[3])+'</td>'+
+                '<td class="num">'+(s[4]?nf(s[4]):'')+'</td></tr>';
+            }).join('')+'</tbody></table></div>':'')+
+          '</div>';
+      }
+      return h+'</article>';
+    }).join('');
+  }
+  $list.addEventListener('click',function(e){
+    var b=e.target.closest('.row'); if(!b) return;
+    var id=b.getAttribute('data-rid');
+    openId=openId===id?null:id; render();
+    if(openId){var el=$list.querySelector('.card.open'); if(el) el.scrollIntoView({block:'nearest'})}
+  });
+  /* clicking a driver in the result table opens that driver's card */
+  $list.addEventListener('click',function(e){
+    var t=e.target.closest('td[data-drv]'); if(!t) return;
+    e.stopPropagation();
+    openDriver(t.getAttribute('data-drv'));
+  });
+  $list.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    var b=e.target.closest('.row'); if(!b) return;
+    e.preventDefault(); b.click();
+  });
+  $yr.addEventListener('change',render);
+  $q.addEventListener('input',render);
+  render();
+  /* let the driver race log open a race here */
+  openRace=function(id){
+    var r=RX.races.filter(function(x){return x[0]===id})[0]; if(!r) return;
+    $yr.value=String(r[2]); openId=id; render();
+    document.getElementById('tab-races').click();
+    var el=$list.querySelector('.card.open'); if(el) el.scrollIntoView({block:'center'});
+  };
+})();
+
+/* ---------- open a driver card from anywhere ---------- */
+function openDriver(id){
+  if(!D.drivers.some(function(d){return d.id===id})) return;
+  state.open=id; state.rlog=40;
+  document.getElementById('tab-drivers').click(); render();
+  var el=$board.querySelector('.card[data-id="'+id+'"]'); if(el) el.scrollIntoView({block:'center'});
+}
+
 /* ---------- keyboard shortcuts + deep link ---------- */
 document.addEventListener('keydown',function(e){
   if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.target.tagName==='TEXTAREA') return;
   if(e.key==='/'){e.preventDefault();$q.focus();}
   else if(e.key==='1'){var t=document.getElementById('tab-drivers');if(t)t.click()}
-  else if(e.key==='2'){var t=document.getElementById('tab-cars');if(t)t.click()}
-  else if(e.key==='3'){var t=document.getElementById('tab-vs');if(t)t.click()}
-  else if(e.key==='4'){var t=document.getElementById('tab-season');if(t)t.click()}
-  else if(e.key==='5'){var t=document.getElementById('tab-method');if(t)t.click()}
+  else if(e.key==='2'){var t=document.getElementById('tab-races');if(t)t.click()}
+  else if(e.key==='3'){var t=document.getElementById('tab-cars');if(t)t.click()}
+  else if(e.key==='4'){var t=document.getElementById('tab-vs');if(t)t.click()}
+  else if(e.key==='5'){var t=document.getElementById('tab-season');if(t)t.click()}
+  else if(e.key==='6'){var t=document.getElementById('tab-method');if(t)t.click()}
   else if(e.key==='Escape'){state.open=null;render()}
 });
 /* deep link ?v=<driver-id> opens that card */
