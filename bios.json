@@ -2012,5 +2012,390 @@
   "off_f1_sections": [],
   "title": "André Lotterer",
   "found": true
+ },
+ "alan-jones": {
+  "nationality": "{{flagicon|AUS}} [[Formula One drivers from Australia|Australian]]",
+  "podiums": "24",
+  "points": "199 (206){{efn|name=\"droppedpoints\"}}",
+  "teams": "''Privateer'' [[Hesketh Racing|Hesketh]], [[Embassy Hill|Hill]], [[Surtees Racing Organisation|Surtees]], [[Shadow Racing Cars|Shadow]], [[Williams Racing|Williams]], [[Arrows Grand Prix International|Arrows]], [[Haas Lola]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Alan Stanley Jones",
+  "found": true
+ },
+ "alberto-ascari": {
+  "nationality": "{{flagicon|ITA}} [[Formula One drivers from Italy|Italian]]",
+  "podiums": "17",
+  "points": "107 {{frac|9|14}} (140 {{frac|1|7}}){{efn|name=\"droppedpoints\"}}",
+  "teams": "[[Scuderia Ferrari|Ferrari]], [[Maserati in motorsport|Maserati]], [[Lancia in Formula One|Lancia]]",
+  "off_f1_sections": [],
+  "title": "Alberto Ascari",
+  "found": true
+ },
+ "bruce-mclaren": {
+  "title": "Bruce Leslie McLaren",
+  "found": false
+ },
+ "carlos-pace": {
+  "nationality": "{{flagicon|BRA|1968}} [[Formula One drivers from Brazil|Brazilian]]",
+  "podiums": "6",
+  "points": "58",
+  "teams": "[[Frank Williams Racing Cars|Frank Williams]], [[Surtees Racing Organisation|Surtees]], [[Goldie Hexagon Racing|Hexagon]], [[Brabham]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "José Carlos Pace",
+  "found": true
+ },
+ "carlos-reutemann": {
+  "podiums": "45",
+  "points": "298 (310){{efn|name=\"droppedpoints\"}}",
+  "teams": "[[Brabham]], [[Scuderia Ferrari|Ferrari]], [[Team Lotus|Lotus]], [[Williams Racing|Williams]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Racing career"
+  ],
+  "title": "Carlos Alberto Reutemann",
+  "found": true
+ },
+ "cliff-allison": {
+  "nationality": "{{flagicon|GBR}} British",
+  "podiums": "1",
+  "points": "11",
+  "teams": "[[Team Lotus|Lotus]], [[Scuderia Centro Sud]], [[Scuderia Ferrari|Ferrari]], [[British Racing Partnership|UDT Laystall]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Cliff Allison",
+  "found": true
+ },
+ "dan-gurney": {
+  "nationality": "{{flagicon|USA}} [[Formula One drivers from the United States|American]]",
+  "podiums": "19",
+  "points": "133",
+  "teams": "[[Scuderia Ferrari|Ferrari]], [[BRM]], [[Porsche in motorsport|Porsche]], ''privateer'' [[Team Lotus|Lotus]], [[Brabham]], [[All American Racers|Eagle]], [[McLaren]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Dan Gurney",
+  "found": true
+ },
+ "denny-hulme": {
+  "nationality": "{{flagicon|NZL}} [[Formula One drivers from New Zealand|New Zealander]]",
+  "podiums": "33",
+  "points": "248",
+  "teams": "[[Brabham]], [[McLaren]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Denis Clive Hulme",
+  "found": true
+ },
+ "elio-de-angelis": {
+  "nationality": "{{flagicon|ITA}} [[Formula One drivers from Italy|Italian]]",
+  "podiums": "9",
+  "points": "122",
+  "teams": "[[Shadow Racing Cars|Shadow]], [[Team Lotus|Lotus]], [[Brabham]]",
+  "off_f1_sections": [],
+  "title": "Elio de Angelis",
+  "found": true
+ },
+ "emerson-fittipaldi": {
+  "nationality": "{{flagicon|BRA|1968}} [[Formula One drivers from Brazil|Brazilian]]",
+  "podiums": "35",
+  "points": "281",
+  "teams": "[[Team Lotus|Lotus]], [[McLaren]], [[Fittipaldi Automotive|Fittipaldi]]",
+  "relatives": "{{plainlist|",
+  "off_f1_sections": [
+   "Complete 24 Hours of Daytona results"
+  ],
+  "title": "Emerson Fittipaldi",
+  "found": true
+ },
+ "gilles-villeneuve": {
+  "nationality": "{{flagicon|CAN}} [[Formula One drivers from Canada|Canadian]]",
+  "podiums": "13",
+  "points": "101 (107){{efn|name=\"droppedpoints\"|Up until {{F1|1990}}, not all points scored by a driver contributed to their final World Championship tally (see [[List of Formula One World Championship points scoring systems|list of points scoring systems]] for more information). Numbers without parentheses are Championship points; numbers in parentheses are total points scored.<ref>{{cite web|last=Diepraam|first=Mattijs|title=World Championship points systems|url=http://8w.forix.com/6thgear/points.html|work=8W|date=18 January 2019|access-date=5 November 2020}}</ref>}}",
+  "teams": "[[McLaren]], [[Scuderia Ferrari|Ferrari]]",
+  "relatives": "[[Jacques Villeneuve (racing driver, born 1953)|Jacques-Joseph Villeneuve]] (brother)",
+  "off_f1_sections": [],
+  "title": "Gilles Villeneuve",
+  "found": true
+ },
+ "graham-hill": {
+  "nationality": "{{flagicon|GBR}} [[Formula One drivers from the United Kingdom|British]]",
+  "podiums": "36",
+  "points": "270 (289){{efn|name=\"droppedpoints\"}}",
+  "teams": "[[Team Lotus|Lotus]], [[BRM]], [[Rob Walker Racing|Walker]], [[Brabham]], [[Embassy Hill|Hill]]",
+  "off_f1_sections": [
+   "Racing career"
+  ],
+  "title": "Graham Hill",
+  "found": true
+ },
+ "jack-brabham": {
+  "nationality": "{{flagicon|AUS}} [[Formula One drivers from Australia|Australian]]",
+  "podiums": "31",
+  "points": "253 (261){{efn|name=\"droppedpoints\"}}",
+  "teams": "[[Cooper Car Company|Cooper]], ''privateer'' [[Maserati in motorsport|Maserati]], [[Rob Walker Racing Team|Walker]], [[Brabham]]",
+  "relatives": "{{plainlist|",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Racing career"
+  ],
+  "title": "Sir John Arthur Brabham",
+  "found": true
+ },
+ "jackie-stewart": {
+  "nationality": "{{flagicon|GBR}} [[Formula One drivers from the United Kingdom|British]]<!-- Please read this note before changing this. This is Stewart's Formula One infobox and therefore contains the nationality under which he raced in Formula One, which was British -->",
+  "podiums": "43",
+  "points": "359 (360){{efn|name=\"droppedpoints\"}}",
+  "teams": "[[BRM]], [[Tyrrell Racing|Tyrrell]], [[Equipe Matra Sports|Matra]], [[March Engineering|March]]",
+  "relatives": "[[Jimmy Stewart (racing driver)|Jimmy Stewart]] (brother)",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Racing career"
+  ],
+  "title": "Sir John Young Stewart",
+  "found": true
+ },
+ "james-hunt": {
+  "nationality": "{{flagicon|GBR}} [[Formula One drivers from the United Kingdom|British]]",
+  "podiums": "23",
+  "points": "179",
+  "teams": "[[Hesketh Racing|Hesketh]], [[McLaren]], [[Walter Wolf Racing|Wolf]]",
+  "relatives": "[[David Hunt (racing driver)|David Hunt]] (brother)",
+  "off_f1_sections": [],
+  "title": "James Simon Wallis Hunt",
+  "found": true
+ },
+ "jim-clark": {
+  "height": "| weight                    =",
+  "weight": "| office                    = [[President of the Maryland Senate]]",
+  "off_f1_sections": [],
+  "title": "James Clark, Jr.",
+  "found": true
+ },
+ "jochen-rindt": {
+  "nationality": "{{flagicon|AUT}} [[Formula One drivers from Austria|Austrian]]{{efn|Rindt raced [[FIA Super License#Nationality of drivers|under an Austrian license]] despite only having German citizenship.{{sfn|Mappes-Niediek|2008|p=35}}}}",
+  "podiums": "13",
+  "points": "107 (109){{efn|name=\"droppedpoints\"}}",
+  "teams": "[[Rob Walker Racing Team|Walker]], [[Cooper Car Company|Cooper]], [[Brabham]], [[Team Lotus|Lotus]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Racing career"
+  ],
+  "title": "Karl Jochen Rindt",
+  "found": true
+ },
+ "jody-scheckter": {
+  "nationality": "<!-- Please do not change this to the current South African flag. This is the \"Formula One\" section of Scheckter's infobox and the convention of the Formula One WikiProject is to use the flag that was in effect when the driver participated in Formula One. --> {{flagicon|RSA|1928}}<!-- Please do not change this to the current South African flag. This is the \"Formula One\" section of Scheckter's infobox and the convention of the Formula One WikiProject is to use the flag that was in effect when the driver participated in Formula One. --> [[Formula One drivers from South Africa|South African]]",
+  "podiums": "33",
+  "points": "246 (255){{efn|name=\"droppedpoints\"}}",
+  "teams": "[[McLaren]], [[Tyrrell Racing|Tyrrell]], [[Walter Wolf Racing|Wolf]], [[Scuderia Ferrari|Ferrari]]",
+  "relatives": "[[Ian Scheckter]] (brother)",
+  "off_f1_sections": [],
+  "title": "Jody David Scheckter",
+  "found": true
+ },
+ "john-surtees": {
+  "nationality": "{{flagicon|GBR}} [[Formula One drivers from the United Kingdom|British]]",
+  "podiums": "24",
+  "points": "180",
+  "teams": "[[Team Lotus|Lotus]], [[Reg Parnell Racing|Parnell]], [[Scuderia Ferrari|Ferrari]], [[Cooper Car Company|Cooper]], [[Honda in Formula One|Honda]], [[BRM]], [[Surtees Racing Organisation|Surtees]]",
+  "off_f1_sections": [
+   "Auto racing career",
+   "Complete 24 Hours of Le Mans results",
+   "Motorcycle racing career"
+  ],
+  "title": "John Surtees",
+  "found": true
+ },
+ "john-watson": {
+  "nationality": "{{flagicon|UK}} [[Formula One drivers from the United Kingdom|British]]<ref>Identified mistakenly under the Irish nationality by some official FIA entry lists, e.g.{{cite web|url=http://www.racingsportscars.com/covers/_Watkins_Glen-1975-10-05e.jpg|title=1975 United States Grand Prix Entry list}}, {{cite web|url=https://www.racingsportscars.com/covers/_Zandvoort-1979-08-26e.jpg|title=1979 Dutch Grand Prix Entry list}}</ref>",
+  "podiums": "20",
+  "points": "169",
+  "teams": "[[Goldie Hexagon Racing|Hexagon]], [[Brabham]], [[Surtees Racing Organisation|Surtees]], [[Team Lotus|Lotus]], [[Penske Racing|Penske]], [[McLaren]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "John Marshall Watson",
+  "found": true
+ },
+ "jose-froilan-gonzalez": {
+  "nationality": "{{flagicon|ARG}} [[Formula One drivers from Argentina|Argentine]]",
+  "podiums": "15",
+  "points": "72 {{frac|1|7}} (77 {{frac|9|14}}){{efn|name=\"droppedpoints\"}}",
+  "teams": "''Privateer'' [[Maserati in motorsport|Maserati]], ''privateer'' [[Talbot-Lago]], [[Scuderia Ferrari|Ferrari]], [[Maserati in motorsport|Maserati]], [[Vanwall]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "José Froilán González",
+  "found": true
+ },
+ "juan-manuel-fangio": {
+  "nationality": "{{flagicon|ARG}} [[Formula One drivers from Argentina|Argentine]]",
+  "podiums": "35",
+  "points": "245 (277 {{frac|9|14}}){{efn|name=\"droppedpoints\"}}",
+  "teams": "[[Alfa Romeo in Formula One|Alfa Romeo]], [[Maserati in motorsport|Maserati]], [[Mercedes-Benz in Formula One|Mercedes]], [[Scuderia Ferrari|Ferrari]]",
+  "relatives": "[[Juan Manuel Fangio II]] (nephew)",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Complete 24 Hours of Spa",
+   "Early racing career",
+   "Juan Manuel Fangio Motorsport Museum"
+  ],
+  "title": "Juan Manuel Fangio",
+  "found": true
+ },
+ "keke-rosberg": {
+  "nationality": "{{flagicon|FIN}} [[Formula One drivers from Finland|Finnish]]",
+  "podiums": "17",
+  "points": "159.5",
+  "teams": "[[Theodore Racing|Theodore]], [[ATS (wheels)|ATS]], [[Walter Wolf Racing|Wolf]], [[Fittipaldi Automotive|Fittipaldi]], [[Williams Racing|Williams]], [[McLaren]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Keijo Erik Rosberg",
+  "found": true
+ },
+ "luigi-fagioli": {
+  "nationality": "{{flagicon|ITA}} [[Formula One drivers from Italy|Italian]]",
+  "podiums": "6",
+  "points": "28 (32){{efn|name=\"droppedpoints\"}}",
+  "teams": "[[Alfa Romeo (Formula One)|Alfa Romeo]]",
+  "off_f1_sections": [],
+  "title": "Luigi Fagioli",
+  "found": true
+ },
+ "mark-donohue": {
+  "nationality": "{{flagicon|USA}} American",
+  "podiums": "1",
+  "points": "8",
+  "teams": "[[Penske Racing|Penske]]-entered [[McLaren]] and [[March Engineering|March]] chassis, [[Penske Racing|Penske]]",
+  "relatives": "[[David Donohue]] (son)",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Ford GT40",
+   "Motorsports career results"
+  ],
+  "title": "Mark Donohue",
+  "found": true
+ },
+ "mike-hawthorn": {
+  "nationality": "{{flagicon|GBR}} [[Formula One drivers from the United Kingdom|British]]",
+  "podiums": "18",
+  "points": "112 {{frac|9|14}} (127 {{frac|9|14}}){{efn|name=\"droppedpoints\"}}",
+  "teams": "''Privateer'' [[Cooper Car Company|Cooper]], [[Scuderia Ferrari|Ferrari]], [[Vanwall]], [[BRM]], [[Maserati in motorsport|Maserati]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Complete 24 Hours of Spa results",
+   "Racing career"
+  ],
+  "title": "John Michael Hawthorn",
+  "found": true
+ },
+ "niki-lauda": {
+  "nationality": "{{Flag icon|Austria}} [[Formula One drivers from Austria|Austrian]]",
+  "podiums": "54",
+  "points": "420.5",
+  "teams": "[[March Engineering|March]], [[BRM]], [[Scuderia Ferrari|Ferrari]], [[Brabham]], [[McLaren]]",
+  "off_f1_sections": [],
+  "title": "Andreas Nikolaus Lauda",
+  "found": true
+ },
+ "nino-farina": {
+  "nationality": "{{flagicon|ITA}} [[Formula One drivers from Italy|Italian]]",
+  "podiums": "20{{efn|Including both second ''and'' third place at the [[1955 Argentine Grand Prix]].}}",
+  "points": "115 {{frac|1|3}} (127 {{frac|1|3}}){{efn|name=\"droppedpoints\"}}",
+  "teams": "[[Alfa Romeo in Formula One|Alfa Romeo]], [[Scuderia Ferrari|Ferrari]]",
+  "off_f1_sections": [],
+  "title": "Nino Farina",
+  "found": true
+ },
+ "patrick-depailler": {
+  "nationality": "{{flagicon|FRA|1974}} [[Formula One drivers from France|French]]",
+  "podiums": "19",
+  "points": "139 (141){{efn|name=\"droppedpoints\"}}",
+  "teams": "[[Tyrrell Racing|Tyrrell]], [[Équipe Ligier|Ligier]], [[Alfa Romeo in Formula One|Alfa Romeo]]",
+  "off_f1_sections": [],
+  "title": "Patrick André Eugène Joseph Depailler",
+  "found": true
+ },
+ "reg-parnell": {
+  "nationality": "{{flagicon|GBR}} British",
+  "podiums": "1",
+  "points": "9",
+  "teams": "[[Alfa Romeo (Formula One)|Alfa Romeo]], [[BRM]], non-works [[Scuderia Ferrari|Ferrari]], non-works [[Maserati in motorsport|Maserati]], non-works [[Cooper Car Company|Cooper]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Reg Parnell",
+  "found": true
+ },
+ "ronnie-peterson": {
+  "nationality": "{{flagicon|SWE}} [[Formula One drivers from Sweden|Swedish]]",
+  "podiums": "26",
+  "points": "206",
+  "teams": "[[Colin Crabbe Racing|Crabbe]], [[March Engineering|March]], [[Team Lotus|Lotus]], [[Tyrrell Racing|Tyrrell]]",
+  "off_f1_sections": [],
+  "title": "Bengt Ronnie Peterson",
+  "found": true
+ },
+ "stirling-moss": {
+  "nationality": "{{flagicon|GBR}} [[Formula One drivers from the United Kingdom|British]]",
+  "podiums": "24",
+  "points": "185 {{frac|9|14}} (186 {{frac|9|14}}){{efn|name=\"droppedpoints\"}}",
+  "teams": "[[Hersham and Walton Motors|HWM]], [[English Racing Automobiles|ERA]], [[Connaught Engineering|Connaught]], [[Cooper Car Company|Cooper]], ''privateer'' [[Maserati in motorsport|Maserati]], [[Maserati in motorsport|Maserati]], [[Mercedes-Benz in Formula One|Mercedes]], [[Vanwall]], [[Rob Walker Racing Team|Walker]], [[British Racing Partnership|BRP]]",
+  "relatives": "{{plainlist|",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Post-racing career",
+   "Racing career"
+  ],
+  "title": "Stirling Craufurd Moss",
+  "found": true
+ },
+ "tom-pryce": {
+  "nationality": "{{flagicon|GBR}} [[Formula One drivers from the United Kingdom|British]]",
+  "podiums": "2",
+  "points": "19",
+  "teams": "[[Token Racing|Token]], [[Shadow Racing Cars|Shadow]]",
+  "off_f1_sections": [],
+  "title": "Tom Pryce",
+  "found": true
+ },
+ "adolf-brudes": {
+  "nationality": "{{flagicon|DEU}} German",
+  "podiums": "0",
+  "points": "0",
+  "teams": "privateer [[Veritas (constructor)|Veritas]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Complete 24 Hours of Spa results"
+  ],
+  "title": "Adolf Brudes",
+  "found": true
+ },
+ "adolfo-schwelm-cruz": {
+  "nationality": "{{flagicon|ARG}} Argentine",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Cooper Car Company|Cooper]]",
+  "off_f1_sections": [],
+  "title": "Adolfo Schwelm Cruz",
+  "found": true
+ },
+ "adrian-campos": {
+  "nationality": "{{flagicon|ESP}} Spanish",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Minardi]]",
+  "off_f1_sections": [
+   "Racing career"
+  ],
+  "title": "Adrian Campos",
+  "found": true
  }
 }
