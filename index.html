@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f7f7f5" id="tc">
 <meta property="og:type" content="website">
 <meta property="og:title" content="F1 Driver Ratings 1950–2026">
-<meta property="og:description" content="759 drivers, 972 car-seasons, 116k pairwise duels. Every classified finish modelled — no expert votes, no reputation.">
+<meta property="og:description" content="695 drivers, 947 car-seasons, 116k pairwise duels. Every classified finish modelled — no expert votes, no reputation.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231a6ed8'/><text x='16' y='23' font-family='system-ui,sans-serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23fff'>F1</text></svg>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,9 +91,9 @@ main{padding-block:22px 64px}
 
 /* ---- controls ---- */
 .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.field{position:relative;display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.field{position:relative;display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 9px;min-width:0}
 .field label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
-.field select,.field input{border:0;background:transparent;color:var(--ink);font:500 13.5px var(--body);appearance:none}
+.field select,.field input{border:0;background:transparent;color:var(--ink);font:500 13.5px var(--body);appearance:none;text-overflow:ellipsis}
 .field select{padding-right:16px;cursor:pointer}
 .field select option{background:var(--surface);color:var(--ink)}
 .field input[type=search]{width:150px}
@@ -130,8 +130,13 @@ main{padding-block:22px 64px}
 .wdc{display:inline-block;font:700 8.5px var(--mono);letter-spacing:.06em;color:var(--accent-ink);background:var(--accent);border-radius:3px;padding:0 4px;margin-left:6px;vertical-align:1px}
 
 /* ---- detail ---- */
-.detail{border-top:1px solid var(--line);padding:16px 14px;background:var(--surface-2);display:grid;gap:16px}
-@media(min-width:820px){.detail{grid-template-columns:1.15fr 1fr}}
+/* minmax(0,…) not 1fr: an auto track floors at the content's min-content, and
+   the race log's 11 nowrap columns make that 539px — wider than the phone, so
+   the card's overflow:hidden silently ate the right-hand columns. min-width:0
+   lets the track shrink; the wide tables scroll inside their own box. */
+.detail{border-top:1px solid var(--line);padding:16px 14px;background:var(--surface-2);display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.detail>*{min-width:0}
+@media(min-width:820px){.detail{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 .sub-h{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}
 .toggle{display:inline-flex;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
 .toggle button{font:600 11px var(--body);padding:3px 10px;border:0;cursor:pointer;background:var(--surface);color:var(--muted)}
@@ -208,8 +213,11 @@ tbody tr:hover td{background:var(--surface-2)}
 .earbud{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:7px;vertical-align:0}
 
 /* ---- race log ---- */
-.rl{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.rl .scroll{max-height:340px;overflow-y:auto}
+/* .rl and .scroll land on the same element in the markup, and this rule came
+   after .scroll{overflow-x:auto}, so overflow:hidden won and the wide tables
+   were clipped instead of scrolling. auto clips to the radius just the same. */
+.rl{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:auto}
+.rl.scroll{max-height:340px}
 .rl table{min-width:0;font-size:12px}
 .rl th,.rl td{padding:4px 9px;border-bottom:1px solid var(--line)}
 .rl th{font-size:9.5px;top:0}
@@ -252,16 +260,21 @@ tbody tr:hover td{background:var(--surface-2)}
 kbd{font:600 10px var(--mono);background:var(--surface);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--ink-2)}
 @media(max-width:560px){.kbd{display:none}}
 /* ---- VS tab ---- */
-.vs-wrap{display:grid;gap:18px}
-.vs-pick{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.vs-pick .field{flex:1;min-width:160px}
+.vs-wrap{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.vs-wrap>*{min-width:0}
+.vs-pick{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;min-width:0}
+.vs-pick .field{flex:1 1 160px;min-width:0}
 .vs-sep{font:700 14px var(--disp);color:var(--muted);padding-bottom:8px}
 /* one shared comparison table: label | A | B */
+/* minmax(0,1fr) on every track + min-width:0 on the cells: the driver names in
+   the header are nowrap, and a default `auto` track floors at their full width,
+   pushing the table wider than the phone. */
 .cmp{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.cmp .cmphd{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;padding:9px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);font:600 11px var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.cmp .cmphd b{color:var(--ink);font:600 12.5px var(--disp);text-transform:none;letter-spacing:-.01em;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp .cmphd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:9px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);font:600 11px var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cmp .cmphd b{color:var(--ink);font:600 12.5px var(--disp);text-transform:none;letter-spacing:-.01em;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .cmp .cmphd b.w{color:var(--good)}
-.cmp .cmprow{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.cmp .cmprow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.cmp .cmprow>*{min-width:0}
 .cmp .cmprow:last-child{border-bottom:0}
 .cmp .cmprow dt{color:var(--muted);font-weight:500}
 .cmp .cmprow dd{margin:0;text-align:right;font:600 13.5px var(--mono);font-variant-numeric:tabular-nums}
@@ -286,15 +299,55 @@ kbd{font:600 10px var(--mono);background:var(--surface);border:1px solid var(--l
 .wt dd{margin:3px 0 0;font:600 15px var(--mono)}
 footer{color:var(--muted);font-size:12.5px;padding:26px 0 0;border-top:1px solid var(--line);margin-top:34px}
 @media(max-width:560px){
-  .row{grid-template-columns:26px minmax(0,1fr) auto;gap:8px;padding:10px 11px;align-items:start}
-  .rk{padding-top:1px}
+  /* six tabs do not fit on one phone row; a scroll strip hides "Method"
+     off-screen with nothing to say it is there, so fit them all instead */
+  .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;overflow:visible}
+  /* clamp, not a fixed 12px: at 320px the six labels sum wider than the screen
+     and "Seasons"/"Method" overlapped */
+  .tab{padding:10px 1px 11px;font-size:clamp(10px,3.1vw,13px);letter-spacing:-.02em;text-align:center;min-height:44px}
+  /* controls: two per row, not one — stacked full-width pills pushed the first
+     driver card below the fold on every phone */
+  .controls{gap:8px}
+  .controls>.field{flex:1 1 calc(50% - 4px);min-width:0}
+  .controls>.field:has(input[type=search]){flex-basis:100%}
+  .count{margin-left:0;flex-basis:100%;text-align:right}
+  /* label above the control, not beside it: at 16px the option text ("Career
+     rating") is wider than what is left of the pill and was being cut in half */
+  .field{flex-wrap:wrap;align-items:stretch;gap:0;padding:6px 9px}
+  .field label{flex-basis:100%}
+  .field select,.field input{flex:1 1 auto;text-overflow:ellipsis}
+  .field:has(select)::after{top:auto;bottom:16px}
+  .row{grid-template-columns:26px minmax(0,1fr) auto;gap:8px 8px;padding:10px 11px;align-items:start}
+  .rk{padding-top:1px;grid-row:1;grid-column:1}
+  /* Driver card only (.row, not .rrow): .who becomes display:contents so .nm and
+     .meta are placed by the row grid directly. Otherwise the name column is
+     squeezed to ~150px at 320px by the OVR block and the VS button, and every
+     meta string wraps. The race row keeps its own layout below. */
+  .row:not(.rrow) .who{display:contents}
+  .row:not(.rrow) .nm{grid-row:1;grid-column:2;align-self:center}
+  .row:not(.rrow) .right{grid-row:1;grid-column:3}
+  .row:not(.rrow) .meta{grid-row:2;grid-column:1/-1;margin-top:5px}
   .ovr{padding-top:0}
   .nm{font-size:15px;white-space:normal}
   /* the meta line is too long to ellipsis on a phone — let it take a second line instead of hiding the points */
   .meta{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
+  /* below ~360px the name column is too narrow for the separator string; break
+     after each "·" instead of letting "51 starts · 22W 31P" wrap mid-number */
+  .meta{font-size:11px}
+  .meta>span{display:inline}
   .rrow .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rrow .rt{white-space:normal}
   .bars{display:none}
+  /* the six-stat grid: auto-fit at minmax(84px) yields 6 columns on a phone and
+     gets clipped, so go explicit — 3 then 2, which always fits 320px */
+  .sg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sg dd{font-size:15px}
+  .wt{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* the sparkline's viewBox is 520 wide; let it scale to the card */
+  .chartbox svg{width:100%;height:auto}
+  .legend{gap:8px}
+  /* detail is one column on a phone — drop the second panel's top rule */
+  .rl th{font-size:9px}
   /* no hover on a touch screen: the VS button has to be visible without it */
   .vsbtn{opacity:1}
   .ovr{font-size:19px;min-width:44px}
@@ -316,6 +369,21 @@ footer{color:var(--muted);font-size:12.5px;padding:26px 0 0;border-top:1px solid
   .hidem{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* finger-sized controls wherever the pointer is coarse (phone and tablet), not
+   only under 560px — an iPad at 768px has the same 18px-tall <select> */
+@media(pointer:coarse){
+  .field{min-height:44px;align-items:stretch;padding-top:0;padding-bottom:0;min-width:0}
+  /* the control, not the pill, is what receives the tap. width/min-width too:
+     the long "Name · 97.8" option text otherwise sets a min-content floor and
+     the <select> spills out of its field (VS tab). */
+  .field select,.field input{height:100%;min-height:42px;font-size:16px;width:100%;min-width:0}
+  .iconbtn,.sharebtn{min-height:40px;padding:6px 11px}
+  .vsbtn{padding:10px;min-height:40px}
+  .rlmore{padding:10px 0}
+  .tab{min-height:44px}
+  .field label{font-size:10px;white-space:nowrap}
+  .field select{padding-right:14px}
+}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -1321,7 +1389,7 @@ var openRace=function(){};   /* assigned below; the driver race log jumps throug
           '<span class="right"><span class="pod">'+pod+'</span></span>'+
         '</div>';
       if(open){
-        h+='<div class="detail" style="grid-template-columns:1fr">'+
+        h+='<div class="detail" style="grid-template-columns:minmax(0,1fr);overflow:hidden">'+
           '<div class="rl scroll"><table><thead><tr><th class="num">Pos</th><th>Driver</th><th>Team</th>'+
           '<th class="num">Grid</th><th class="num">+/−</th><th class="num">Gap</th><th class="num">Pts</th>'+
           '<th class="num">Pit</th><th>Cause</th></tr></thead><tbody>'+
