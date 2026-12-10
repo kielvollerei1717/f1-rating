@@ -1106,13 +1106,24 @@ function render(){
   $board.innerHTML=html;
 }
 
+/* Re-render one card in place instead of the whole board. render() rebuilds all
+   695 cards (649 KB of HTML, 15k nodes) and took ~135ms a click on a desktop,
+   192ms on a phone — enough for the browser to flag a [Violation]. Opening a card
+   changes one card, so only that card is rebuilt. */
+function patchCard(id){
+  var card=$board.querySelector('.card[data-id="'+id+'"]'); if(!card) return;
+  var d=D.drivers.filter(function(x){return x.id===id})[0]; if(!d) return;
+  var rk=card.querySelector('.rk'), i=rk?parseInt(rk.textContent,10)-1:0;
+  card.outerHTML=cardHtml(d,i);
+}
 $board.addEventListener('click',function(e){
   if(e.target.closest('.vsbtn')) return;
   var b=e.target.closest('.row'); if(!b) return;
-  var id=b.getAttribute('data-id');
-  state.open = state.open===id?null:id;
+  var id=b.getAttribute('data-id'), prev=state.open;
+  state.open = prev===id?null:id;
   state.rlog=40;
-  render();
+  if(prev&&prev!==id) patchCard(prev);
+  patchCard(id);
   if(state.open){var el=$board.querySelector('.card.open'); if(el) el.scrollIntoView({block:'nearest'});}
 });
 $board.addEventListener('keydown',function(e){
@@ -1121,11 +1132,11 @@ $board.addEventListener('keydown',function(e){
   e.preventDefault(); b.click();
 });
 $board.addEventListener('click',function(e){
-  var m=e.target.closest('.rlmore'); if(m){state.rlog=1e9;render();return;}
+  var m=e.target.closest('.rlmore'); if(m){state.rlog=1e9;patchCard(state.open);return;}
   var rc=e.target.closest('tr.rc'); if(rc){openRace(Number(rc.getAttribute('data-rid')));return;}
   var t=e.target.closest('.toggle button'); if(!t) return;
   state.chart=t.getAttribute('data-chart');
-  render();
+  patchCard(state.open);
   var el=$board.querySelector('.card.open'); if(el) el.scrollIntoView({block:'nearest'});
 });
 ['change','input'].forEach(function(ev){
@@ -1469,7 +1480,7 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='4'){var t=document.getElementById('tab-vs');if(t)t.click()}
   else if(e.key==='5'){var t=document.getElementById('tab-season');if(t)t.click()}
   else if(e.key==='6'){var t=document.getElementById('tab-method');if(t)t.click()}
-  else if(e.key==='Escape'){state.open=null;render()}
+  else if(e.key==='Escape'){var o=state.open;state.open=null;if(o)patchCard(o)}
 });
 /* deep link ?v=<driver-id> opens that card */
 (function(){
