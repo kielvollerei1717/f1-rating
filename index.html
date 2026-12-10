@@ -103,13 +103,24 @@ main{padding-block:22px 64px}
 
 /* ---- leaderboard cards ---- */
 .board{display:flex;flex-direction:column;gap:6px}
+/* content-visibility: the board is 695 cards and ~80,000px tall, so opening one
+   card re-laid out the whole list (942ms on a phone at 4x CPU). Skipping the
+   off-screen cards' rendering drops that to 443ms and takes scroll off the
+   jank path (p50 277ms -> 100ms, zero long tasks). auto <length> remembers a
+   card's real height once it has been rendered, so the guess only applies to
+   ones never yet shown. */
 .card{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
   border-left:3px solid var(--era,var(--line-strong));
-  overflow:hidden;transition:border-color .15s
+  overflow:hidden;transition:border-color .15s;
+  content-visibility:auto;contain-intrinsic-size:auto 106px
 }
 .card:hover{border-color:var(--line-strong)}
 .card.open{border-color:var(--accent)}
+/* the collapsed card is 106px on a phone but 65px from 561px up; auto <length>
+   only remembers sizes it has already rendered, so the guess has to match the
+   breakpoint or the scrollbar is wrong on desktop until you scroll past each one */
+@media(min-width:561px){.card{contain-intrinsic-size:auto 65px}}
 .row{
   display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;
   padding:11px 14px;cursor:pointer;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit
@@ -1226,7 +1237,6 @@ function seasonLog(d){
 
 /* ---------- render ---------- */
 function render(){
-  var pal=palette();
   var list=filtered();
   $count.textContent=list.length+' of '+D.drivers.length+' drivers';
   $nores.hidden=list.length>0;
