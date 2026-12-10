@@ -2397,5 +2397,343 @@
   ],
   "title": "Adrian Campos",
   "found": true
+ },
+ "al-pease": {
+  "nationality": "{{flagicon|CAN}} Canadian",
+  "podiums": "0",
+  "points": "0",
+  "teams": "privateer [[All American Racers|Eagle]]",
+  "off_f1_sections": [],
+  "title": "al Pease",
+  "found": true
+ },
+ "alan-brown": {
+  "off_f1_sections": [],
+  "title": "Alan Brown",
+  "found": true
+ },
+ "alan-rees": {
+  "off_f1_sections": [],
+  "title": "Alan Rees",
+  "found": true
+ },
+ "alan-stacey": {
+  "nationality": "{{flagicon|GBR}} British",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Team Lotus|Lotus]]",
+  "off_f1_sections": [],
+  "title": "Alan Stacey",
+  "found": true
+ },
+ "albert-scherrer": {
+  "nationality": "{{flagicon|CHE}} Swiss",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Hersham and Walton Motors|HWM]]",
+  "off_f1_sections": [],
+  "title": "Albert Scherrer",
+  "found": true
+ },
+ "alberto-rodriguez-larreta": {
+  "nationality": "{{flagicon|ARG}} Argentine",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Team Lotus|Lotus]]",
+  "off_f1_sections": [],
+  "title": "Alberto Rodriguez Larreta",
+  "found": true
+ },
+ "alberto-uria": {
+  "nationality": "{{flagicon|URY}} Uruguayan",
+  "podiums": "0",
+  "points": "0",
+  "teams": "privateer [[Maserati in motorsport|Maserati]]",
+  "off_f1_sections": [],
+  "title": "Alberto Uria",
+  "found": true
+ },
+ "aldo-gordini": {
+  "nationality": "{{flagicon|FRA}} French",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Simca-Gordini]]",
+  "off_f1_sections": [],
+  "title": "Aldo Gordini",
+  "found": true
+ },
+ "alejandro-de-tomaso": {
+  "nationality": "{{flagicon|ARG}} Argentine<ref>Twite, Mike. \"De Tomaso: Italian Precision with Brute Force\", in Northey, Tom, editor. ''World of Automobiles'', (London: Orbis, 1974), Volume 5, p.531</ref>",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Scuderia Centro Sud]], [[O.S.C.A.]]",
+  "off_f1_sections": [],
+  "title": "Alejandro de Tomaso",
+  "found": true
+ },
+ "alessandro-pesenti-rossi": {
+  "nationality": "{{flagicon|ITA}} Italian",
+  "podiums": "0",
+  "points": "0",
+  "teams": "non-works [[Tyrrell Racing|Tyrrell]]",
+  "off_f1_sections": [],
+  "title": "Alessandro Pesenti-Rossi",
+  "found": true
+ },
+ "alex-ribeiro": {
+  "nationality": "{{flagicon|BRA|1968}} [[Brazil]]ian",
+  "points": "0",
+  "teams": "[[Hesketh Racing|Hesketh]], [[March Engineering|March]], [[Fittipaldi Automotive|Fittipaldi]]",
+  "off_f1_sections": [],
+  "title": "Alex Dias Ribeiro",
+  "found": true
+ },
+ "alex-soler-roig": {
+  "nationality": "{{flagicon|ESP|1945}} Spanish",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Team Lotus|Lotus]], [[March Engineering|March]], [[British Racing Motors|BRM]]",
+  "relatives": "[[Daniel Juncadella]] (nephew)",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Alex Soler-Roig",
+  "found": true
+ },
+ "alfonso-de-portago": {
+  "nationality": "{{flagicon|ESP|1945}} Spanish",
+  "podiums": "1",
+  "points": "4",
+  "teams": "[[Scuderia Ferrari|Ferrari]]",
+  "off_f1_sections": [],
+  "title": "Alfonso de Portago",
+  "found": true
+ },
+ "alfonso-thiele": {
+  "nationality": "{{clarify|reason=Different sources list him differently|date=February 2022}}<!-- After clarifying, please also remove one of the categories that no longer applies --><br>{{flagicon|USA}} American<ref>{{cite web |title=Alfonso Thiele |url=https://www.statsf1.com/en/alfonso-thiele.aspx |website=StatsF1.com |accessdate=2022-02-22}}</ref> or<br />{{flagicon|ITA}} Italian<ref>{{cite web| url=https://www.chicanef1.com/race.pl?year=1960&gp=Italian%20GP&r=1&type=ent| title=1960 Italian GP Entry List | website=ChicaneF1.com| access-date=2022-02-22}}</ref>",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Scuderia Centro Sud]]",
+  "off_f1_sections": [],
+  "title": "Alfonso Thiele",
+  "found": true
+ },
+ "alfredo-pian": {
+  "nationality": "{{flagicon|ARG}} Argentine",
+  "podiums": "0",
+  "points": "0",
+  "teams": "Scuderia [[Achille Varzi]]",
+  "off_f1_sections": [],
+  "title": "Alfredo Pián",
+  "found": true
+ },
+ "allen-berg": {
+  "nationality": "{{flagicon|CAN}} Canadian",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Osella]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Racing career"
+  ],
+  "title": "Allen Berg",
+  "found": true
+ },
+ "andre-guelfi": {
+  "nationality": "{{flagicon|FRA}} French",
+  "podiums": "0",
+  "points": "0",
+  "teams": "privateer [[Cooper Car Company|Cooper]]",
+  "off_f1_sections": [],
+  "title": "André Guelfi",
+  "found": true
+ },
+ "andre-milhoux": {
+  "nationality": "{{flagicon|BEL}} Belgian",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Gordini]]",
+  "off_f1_sections": [],
+  "title": "André Milhoux",
+  "found": true
+ },
+ "andre-pilette": {
+  "nationality": "{{flagicon|BEL}} Belgian",
+  "podiums": "0",
+  "points": "2",
+  "teams": "[[Gordini]], [[Scuderia Ferrari|Ferrari]], non-works [[Team Lotus|Lotus]], etc.",
+  "off_f1_sections": [],
+  "title": "Andre Pilette",
+  "found": true
+ },
+ "andre-simon": {
+  "off_f1_sections": [],
+  "title": "Andre Simon",
+  "found": true
+ },
+ "andrea-chiesa": {
+  "nationality": "{{flagicon|CHE}} Swiss",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Fondmetal]]",
+  "off_f1_sections": [
+   "Complete FIA GT Championship results",
+   "Complete Le Mans Series results"
+  ],
+  "title": "Andrea Chiesa",
+  "found": true
+ },
+ "andrea-de-adamich": {
+  "nationality": "{{flagicon|ITA}} Italian",
+  "podiums": "0",
+  "points": "6",
+  "teams": "[[Scuderia Ferrari|Ferrari]], [[Team McLaren|McLaren]], [[March Engineering|March]], [[Surtees Racing Organisation|Surtees]], [[Brabham]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Andrea Lodovico de Adamich",
+  "found": true
+ },
+ "andrea-montermini": {
+  "nationality": "{{flagicon|ITA}} Italian",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Simtek]], [[Pacific Racing|Pacific]], [[Forti]]",
+  "off_f1_sections": [],
+  "title": "Andrea Montermini",
+  "found": true
+ },
+ "antonio-creus": {
+  "nationality": "{{flagicon|ESP|1945}} Spanish",
+  "podiums": "0",
+  "points": "0",
+  "teams": "privateer [[Maserati in motorsport|Maserati]]",
+  "off_f1_sections": [],
+  "title": "Antonio Creus",
+  "found": true
+ },
+ "archie-scott-brown": {
+  "nationality": "{{flagicon|GBR}} British",
+  "teams": "[[Connaught Engineering|Connaught]]",
+  "off_f1_sections": [],
+  "title": "Archie Scott Brown",
+  "found": true
+ },
+ "arthur-legat": {
+  "nationality": "{{flagicon|BEL}} Belgian",
+  "podiums": "0",
+  "points": "0",
+  "teams": "privateer [[Veritas (constructor)|Veritas]]",
+  "off_f1_sections": [],
+  "title": "Arthur Legat",
+  "found": true
+ },
+ "arthur-owen": {
+  "off_f1_sections": [],
+  "title": "Arthur Owen",
+  "found": true
+ },
+ "arturo-merzario": {
+  "nationality": "{{flagicon|ITA}} [[Formula One drivers from Italy|Italian]]",
+  "podiums": "0",
+  "points": "11",
+  "teams": "[[Scuderia Ferrari|Ferrari]], [[Frank Williams Racing Cars|Frank Williams]], [[Fittipaldi Automotive|Fittipaldi]], [[March Engineering|March]], [[Wolf–Williams]], [[Merzario]], [[Shadow Racing Cars|Shadow]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Racing career"
+  ],
+  "title": "Arturo Merzario",
+  "found": true
+ },
+ "basil-van-rooyen": {
+  "nationality": "{{flagicon|RSA|1928}} South African",
+  "podiums": "0",
+  "points": "0",
+  "teams": "non-works [[Cooper Car Company|Cooper]], non-works [[McLaren (racing)|McLaren]]",
+  "off_f1_sections": [
+   "Endurance racing"
+  ],
+  "title": "Basil van Rooyen",
+  "found": true
+ },
+ "ben-pon": {
+  "nationality": "{{flagicon|NED}} Dutch",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Ecurie Maarsbergen]] (''privateer [[Porsche in Formula One|Porsche]]'')",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Ben Pon",
+  "found": true
+ },
+ "beppe-gabbiani": {
+  "nationality": "{{flagicon|ITA}} Italian",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Surtees Racing Organisation|Surtees]], [[Osella]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Giuseppe Gabbiani",
+  "found": true
+ },
+ "bernard-collomb": {
+  "nationality": "{{flagicon|FRA}} French",
+  "podiums": "0",
+  "points": "0",
+  "teams": "non-works [[Cooper Car Company|Cooper]], non-works [[Team Lotus|Lotus]]",
+  "off_f1_sections": [],
+  "title": "Bernard Marie François Alexandre Collomb-Clerc",
+  "found": true
+ },
+ "bernd-schneider": {
+  "off_f1_sections": [],
+  "title": "Bernd Schneider",
+  "found": true
+ },
+ "bertil-roos": {
+  "nationality": "{{flagicon|SWE}} Swedish",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Shadow Racing Cars|Shadow]]",
+  "off_f1_sections": [],
+  "title": "Bertil Roos",
+  "found": true
+ },
+ "bill-aston": {
+  "nationality": "{{flagicon|GBR}} British",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Aston Butterworth]]",
+  "off_f1_sections": [],
+  "title": "Bill Aston",
+  "found": true
+ },
+ "bill-brack": {
+  "off_f1_sections": [],
+  "title": "William Brack",
+  "found": true
+ },
+ "bill-whitehouse": {
+  "nationality": "{{flagicon|GBR}} British",
+  "podiums": "0",
+  "points": "0",
+  "teams": "privateer [[Connaught Engineering|Connaught]]",
+  "off_f1_sections": [],
+  "title": "Bill Whitehouse",
+  "found": true
+ },
+ "birabongse-bhanudej": {
+  "full_name": "{{langx|th|พีรพงศ์ภาณุเดช}} <!-- {{plainlist|",
+  "nationality": "{{flagicon|THA}} [[Formula One drivers from Thailand|Thai]]",
+  "podiums": "0",
+  "points": "8",
+  "teams": "[[Enrico Platé|Platé]], ''privateer'' [[Maserati in motorsport|Maserati]], [[Gordini]], [[Connaught Engineering|Connaught]], [[Scuderia Milano|Milano]], [[Maserati in motorsport|Maserati]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Birabongse Bhanudej",
+  "found": true
  }
 }
