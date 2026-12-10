@@ -136,7 +136,10 @@ main{padding-block:22px 64px}
    lets the track shrink; the wide tables scroll inside their own box. */
 .detail{border-top:1px solid var(--line);padding:16px 14px;background:var(--surface-2);display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .detail>*{min-width:0}
-@media(min-width:820px){.detail{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+@media(min-width:820px){.detail{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  /* the six-stat grids are built in sixes — auto-fit gave 5+1 and left the last
+     cell alone on its own row */
+  .detail .sg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sub-h{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}
 .toggle{display:inline-flex;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
 .toggle button{font:600 11px var(--body);padding:3px 10px;border:0;cursor:pointer;background:var(--surface);color:var(--muted)}
@@ -148,7 +151,9 @@ main{padding-block:22px 64px}
 /* grid lines drawn on the cells, not as a background, so a short last row does not bleed grey */
 .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
 .sg div{padding:8px 10px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sg dt{font:600 10px var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.sg dt{font:600 10px var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  /* "Overtaking" is one unbreakable word and clipped its 65px cell at 320px */
+  overflow-wrap:break-word}
 .sg dd{margin:2px 0 0;font:600 16px var(--mono);font-variant-numeric:tabular-nums}
 .sg dd span{font-size:11.5px;color:var(--muted);font-weight:500}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -192,6 +197,17 @@ main{padding-block:22px 64px}
 .bio-v .tag{margin-right:4px}
 .bio-src{font-size:11px;color:var(--muted);margin-top:4px}
 .bio-src a{color:var(--accent);text-decoration:none}
+/* ---- teams timeline ---- */
+.teams{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.tmline{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:baseline;padding:6px 11px;border-bottom:1px solid var(--line);font-size:12.5px}
+.tmline:last-child{border-bottom:0}
+.tmname{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmyears{font:11.5px var(--mono);color:var(--muted);white-space:nowrap}
+.tmn{font:600 11px var(--mono);color:var(--ink-2);text-align:right;min-width:34px}
+.tmbarw{height:4px;border-radius:2px;background:var(--surface-2);overflow:hidden;margin-top:3px}
+.tmbarw i{display:block;height:100%;background:var(--era,var(--line-strong));transform-origin:left;animation:f1grow .5s cubic-bezier(.2,.75,.3,1) both}
+.champyears{font:11.5px var(--mono);color:var(--ink-2);margin-top:6px;line-height:1.6}
+.champyears b{color:var(--accent);font-weight:700}
 
 /* ---- cars table ---- */
 .cars{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
@@ -353,8 +369,16 @@ footer{color:var(--muted);font-size:12.5px;padding:26px 0 0;border-top:1px solid
   .ovr{font-size:19px;min-width:44px}
   .bio-row{grid-template-columns:76px 1fr;gap:8px}
   .bio-k{font-size:9.5px}
+  /* "Frank Williams Racing Cars" is the longest constructor in the data and was
+     ellipsised in its 127px cell at 320px — the one team name worth reading */
+  .tmname{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.3}
   .cmp .cmprow,.cmp .cmphd{grid-template-columns:1.2fr .8fr .8fr;gap:6px;padding-left:11px;padding-right:11px;font-size:12.5px}
   .cmp .cmprow dd{font-size:12.5px}
+  /* the two driver names are the header — an ellipsis ate "Max Verstappen · 97.7"
+     down to "Max Verstappen …" at 320px, so wrap instead and let the rating ride
+     on the second line */
+  .cmp .cmphd{align-items:end}
+  .cmp .cmphd b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.25}
   .hdract{order:3;margin-left:auto}
   .bar-top h1{order:1;flex-basis:100%}
   .bar-top .sub{order:2;font-size:11.5px}
@@ -368,7 +392,54 @@ footer{color:var(--muted);font-size:12.5px;padding:26px 0 0;border-top:1px solid
   .pod span{font-size:10.5px}
   .hidem{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- motion ---- */
+/* One-shot, and only inside the open card or the visible panel — never on the 695
+   board cards. A filter change re-renders all of them and animating that many
+   nodes at once is the jank patchCard removed. */
+@keyframes f1reveal{from{opacity:0;transform:translateY(-7px)}}
+@keyframes f1fade{from{opacity:0}}
+@keyframes f1rise{from{opacity:0;transform:translateY(5px)}}
+@keyframes f1slide{from{opacity:0;transform:translateX(-5px)}}
+@keyframes f1grow{from{transform:scaleX(0)}}
+@keyframes f1draw{to{stroke-dashoffset:0}}
+@keyframes f1pop{from{opacity:0;transform:scale(.5)}}
+.detail{animation:f1reveal .26s cubic-bezier(.2,.75,.3,1) both}
+/* A card is rebuilt by patchCard() on every chart toggle and race-log expand, and a
+   brand-new element replays its entrance animation whatever it is. So .rest marks a
+   patch: the card renders identically but with the intro off, and only a card the
+   reader actually opened plays it. */
+.rest .detail,.rest .detail *{animation:none!important}
+.card .detail .sg>div{animation:f1rise .32s cubic-bezier(.2,.75,.3,1) both}
+.card .detail .sg>div:nth-child(2){animation-delay:.025s}
+.card .detail .sg>div:nth-child(3){animation-delay:.05s}
+.card .detail .sg>div:nth-child(4){animation-delay:.075s}
+.card .detail .sg>div:nth-child(5){animation-delay:.1s}
+.card .detail .sg>div:nth-child(n+6){animation-delay:.125s}
+.card .detail .fill{transform-origin:left;animation:f1grow .5s cubic-bezier(.2,.75,.3,1) both}
+.card .detail .tmlist .tmrow{animation:f1slide .32s ease both}
+.card .detail .tmlist .tmrow:nth-child(2){animation-delay:.04s}
+.card .detail .tmlist .tmrow:nth-child(3){animation-delay:.08s}
+.card .detail .tmlist .tmrow:nth-child(4){animation-delay:.12s}
+.card .detail .tmlist .tmrow:nth-child(n+5){animation-delay:.16s}
+/* the trajectory line draws itself — pathLength="1" in sparkline() normalizes the
+   dash so the timing is right whatever the path's real length is */
+.card .detail .chartbox svg path[fill="none"]{stroke-dasharray:1;stroke-dashoffset:1;animation:f1draw .9s ease-out .1s forwards}
+.card .detail .chartbox svg circle{animation:f1pop .3s ease-out .55s both}
+.panel:not([hidden]){animation:f1fade .2s ease both}
+.row{transition:background-color .12s}
+.row:hover{background:var(--surface-2)}
+.row:active{background:var(--surface-2)}
+.card{transition:border-color .15s,box-shadow .2s}
+.card.open{box-shadow:var(--shadow)}
+.tab{transition:color .15s,border-color .15s}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  /* the draw-in works by hiding the line behind stroke-dashoffset, so killing the
+     animation alone would leave the trajectory invisible — undo the dash too.
+     Same specificity as the rule above, so it has to come after it. */
+  .card .detail .chartbox svg path[fill="none"]{stroke-dasharray:none;stroke-dashoffset:0}
+}
 /* finger-sized controls wherever the pointer is coarse (phone and tablet), not
    only under 560px — an iPad at 768px has the same 18px-tall <select> */
 @media(pointer:coarse){
@@ -771,7 +842,7 @@ function sparkline(seasons,pal,color,key){
   }).join('');
   return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(pct?'Season championship points share':'Season skill trajectory')+'">'+g+
     '<path d="'+area+'" fill="'+color+'" opacity="0.10"/>'+
-    '<path d="'+line+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+dots+xt+'</svg>';
+    '<path d="'+line+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/>'+dots+xt+'</svg>';
 }
 
 function teammateChart(tms,pal){
@@ -802,12 +873,12 @@ function teammateChart(tms,pal){
 function ish(v){return v==null?0.5:v}
 
 /* ---------- card ---------- */
-function cardHtml(d,i){
+function cardHtml(d,i,rest){
   var pal=palette(), ec=ERA[eraOf(d.first_season)].c, col=cssv(ec);
   var open=state.open===d.id;
   /* the row is a div, not a button: the VS button sits inside it, and nested
      buttons are invalid HTML — the parser ejects them out of the row */
-  var h='<article class="card'+(open?' open':'')+'" style="--era:'+col+'" data-id="'+esc(d.id)+'">'+
+  var h='<article class="card'+(open?' open':'')+(rest?' rest':'')+'" style="--era:'+col+'" data-id="'+esc(d.id)+'">'+
    '<div class="row" role="button" tabindex="0" aria-expanded="'+open+'" data-id="'+esc(d.id)+'">'+
      '<span class="rk">'+(i+1)+'</span>'+
      '<span class="who"><span class="nm"><span class="flag" style="color:'+col+'">'+flag(d.nat)+'</span>'+esc(disp(d.id))+
@@ -824,6 +895,29 @@ function cardHtml(d,i){
   return h+'</article>';
 }
 
+/* teams, from the race log: every entry already carries its constructor, so the
+   list is the driver's real team history — seasons, not just the teams they
+   happened to share with a teammate. */
+var TEAMNAME={}; D.cars.forEach(function(c){ TEAMNAME[c.constructor]=c.name; });
+var TEAMC={};
+function teamsOf(id){
+  if(TEAMC[id]) return TEAMC[id];
+  var m={}, log=LOG[id]||[];
+  log.forEach(function(x){
+    var ca=x.e||x.s, t=RX.cons[ca[1]], y=RX.races[x.r][2];
+    var o=m[t]=m[t]||{from:y,to:y,n:0};
+    if(y<o.from)o.from=y; if(y>o.to)o.to=y; o.n++;
+  });
+  return (TEAMC[id]=Object.keys(m).map(function(k){
+    return {name:TEAMNAME[k]||shortGP(k),from:m[k].from,to:m[k].to,n:m[k].n};
+  }).sort(function(a,b){return b.n-a.n||a.from-b.from}));
+}
+function ageOn(dob,day){
+  var a=String(dob||'').split('-'), b=String(day||'').split('-');
+  if(a.length<3||b.length<3) return null;
+  var n=+b[0]-+a[0]; if(+b[1]<+a[1]||(+b[1]===+a[1]&&+b[2]<+a[2])) n--;
+  return n;
+}
 function detailHtml(d,pal,col){
   var s1=d.seasons||[];
   var stat=function(l,v,sub){return '<div><dt>'+l+'</dt><dd>'+v+(sub?' <span>'+sub+'</span>':'')+'</dd></div>'};
@@ -911,12 +1005,47 @@ function detailHtml(d,pal,col){
     stat('Seasons',d.career_seasons)+
     stat('Span',nf(d.career_first)+'–'+nf(d.career_last))+
   '</div>';
-  var born='';
-  if(d.place_of_birth||d.dob){
-    born='<div class="mini" style="margin-top:8px;color:var(--muted)">'+
-      (d.place_of_birth?esc(d.place_of_birth):'')+(d.dob?' · born '+esc(d.dob):'')+
-      (d.permanent_number?' · car #'+d.permanent_number:'')+'</div>';
+  var log=LOG[d.id]||[];
+  var firstX=log.length?log[0]:null, lastX=log.length?log[log.length-1]:null;
+  var firstR=firstX?RX.races[firstX.r]:null, lastR=lastX?RX.races[lastX.r]:null;
+  var champYears=(s1||[]).filter(function(s){return s.champion}).map(function(s){return s.year}).sort(function(a,b){return a-b});
+  /* full legal name only when it adds something the row does not already say */
+  var showFull=d.name&&d.name.toLowerCase()!==disp(d.id).toLowerCase();
+  var person=[];
+  if(showFull) person.push(['Full name',esc(d.name)]);
+  if(d.dob||d.place_of_birth){
+    person.push(['Born',
+      (d.dob?esc(niceDate(d.dob)):'')+(d.place_of_birth?(d.dob?', ':'')+esc(d.place_of_birth):'')]);
   }
+  if(firstR){
+    var ag=ageOn(d.dob,firstR[4]);
+    person.push(['Debut',esc(niceDate(firstR[4]))+' · '+esc(shortGP(firstR[3]))+', '+firstR[2]+
+      (ag!=null?' · aged '+ag:'')]);
+  }
+  if(lastR&&log.length>1){
+    var ag2=ageOn(d.dob,lastR[4]);
+    person.push(['Last start',esc(niceDate(lastR[4]))+' · '+esc(shortGP(lastR[3]))+', '+lastR[2]+
+      (ag2!=null?' · aged '+ag2:'')]);
+  }
+  if(d.permanent_number) person.push(['Car number','#'+esc(d.permanent_number)+' (permanent)']);
+  var personHtml=person.length?'<div class="bio" style="margin-top:10px">'+person.map(function(p){
+    return '<div class="bio-row"><span class="bio-k">'+p[0]+'</span><span class="bio-v">'+p[1]+'</span></div>';
+  }).join('')+'</div>':'';
+  var teams=teamsOf(d.id);
+  var tmMax=teams.length?teams[0].n:1;
+  var teamsHtml=teams.length?'<div style="margin-top:14px"><div class="sub-h"><span>Teams</span>'+
+    '<span class="mono" style="font-weight:500">'+teams.length+(teams.length>1?' constructors':' constructor')+'</span></div>'+
+    '<div class="teams">'+teams.map(function(t){
+      return '<div class="tmline"><div><div class="tmname">'+esc(t.name)+'</div>'+
+        '<div class="tmbarw" style="--era:'+col+'"><i style="width:'+(t.n/tmMax*100).toFixed(0)+'%"></i></div></div>'+
+        '<span class="tmyears">'+t.from+(t.to>t.from?'–'+t.to:'')+'</span>'+
+        '<span class="tmn">'+t.n+'<small style="font-weight:500;color:var(--muted)"> '+(t.n>1?'entries':'entry')+'</small></span></div>';
+    }).join('')+'</div></div>':'';
+  var champHtml=champYears.length?'<div class="champyears">'+
+    'World champion '+champYears.length+(champYears.length>1?' times':' time')+': '+
+    champYears.map(function(y){return '<b>'+y+'</b>'}).join(', ')+'</div>':
+    '<div class="champyears" style="color:var(--muted)">Never world champion — best championship finish '+
+      (d.best_champ?'P'+d.best_champ:'not classified')+'.</div>';
   var tms=(d.teammates&&d.teammates.length)?'<div class="tmlist">'+d.teammates.slice(0,8).map(function(t){
       var w=(t.quali_won+t.race_won), l=((t.quali_n-t.quali_won)+(t.race_n-t.race_won)), tot=w+l;
       var pct=tot?Math.round(w/tot*100):0, lead=w>l, even=w===l;
@@ -939,11 +1068,11 @@ function detailHtml(d,pal,col){
       '</div>':'')+
       '<div class="chartbox">'+sparkline(s1,pal,col,state.chart)+
         '<div class="legend"><span><i style="background:'+col+'"></i>'+(pctChart?'% of champion points':'season skill')+'</span><span><i style="background:'+pal.accent+'"></i>champion season</span><span>'+(pctChart?'100% = matched the champion that year':'higher = further ahead of the field')+'</span></div>'+
-      '</div>'+
+      '</div>'+personHtml+
       '<div class="sub-h" style="margin-top:16px"><span>Rating and machinery</span></div>'+
-      core+consBg+tags+note+sprintBlock+hon+
+      core+consBg+tags+note+sprintBlock+hon+champHtml+
       '<div style="margin-top:14px">'+ptsBlock+'</div>'+
-      '<div style="margin-top:14px"><div class="sub-h"><span>Full career record (1950–2026)</span></div>'+rec+born+'</div>'+
+      '<div style="margin-top:14px"><div class="sub-h"><span>Full career record (1950–2026)</span></div>'+rec+teamsHtml+'</div>'+
       raceLogHtml(d)+
       seasonLog(d)+
       (d.bio?bioHtml(d.bio):'')+
@@ -1110,11 +1239,11 @@ function render(){
    695 cards (649 KB of HTML, 15k nodes) and took ~135ms a click on a desktop,
    192ms on a phone — enough for the browser to flag a [Violation]. Opening a card
    changes one card, so only that card is rebuilt. */
-function patchCard(id){
+function patchCard(id,rest){
   var card=$board.querySelector('.card[data-id="'+id+'"]'); if(!card) return;
   var d=D.drivers.filter(function(x){return x.id===id})[0]; if(!d) return;
   var rk=card.querySelector('.rk'), i=rk?parseInt(rk.textContent,10)-1:0;
-  card.outerHTML=cardHtml(d,i);
+  card.outerHTML=cardHtml(d,i,rest);
 }
 $board.addEventListener('click',function(e){
   if(e.target.closest('.vsbtn')) return;
@@ -1132,11 +1261,12 @@ $board.addEventListener('keydown',function(e){
   e.preventDefault(); b.click();
 });
 $board.addEventListener('click',function(e){
-  var m=e.target.closest('.rlmore'); if(m){state.rlog=1e9;patchCard(state.open);return;}
+  var m=e.target.closest('.rlmore'); if(m){state.rlog=1e9;patchCard(state.open,1);return;}
   var rc=e.target.closest('tr.rc'); if(rc){openRace(Number(rc.getAttribute('data-rid')));return;}
   var t=e.target.closest('.toggle button'); if(!t) return;
   state.chart=t.getAttribute('data-chart');
-  patchCard(state.open);
+  /* rest: the reader is already inside this card, so a patch must not replay the intro */
+  patchCard(state.open,1);
   var el=$board.querySelector('.card.open'); if(el) el.scrollIntoView({block:'nearest'});
 });
 ['change','input'].forEach(function(ev){
