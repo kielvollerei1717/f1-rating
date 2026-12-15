@@ -2735,5 +2735,304 @@
   ],
   "title": "Birabongse Bhanudej",
   "found": true
+ },
+ "bob-anderson": {
+  "off_f1_sections": [],
+  "title": "Bob Anderson",
+  "found": true
+ },
+ "bob-bondurant": {
+  "podiums": "0",
+  "points": "3",
+  "teams": "[[North American Racing Team]], [[Reg Parnell Racing]], non-works [[BRM]], [[Anglo American Racers|Eagle]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Bob Bondurant",
+  "found": true
+ },
+ "bob-drake": {
+  "off_f1_sections": [],
+  "title": "Bob Drake",
+  "found": true
+ },
+ "bob-evans": {
+  "off_f1_sections": [],
+  "title": "Bob Evans",
+  "found": true
+ },
+ "bob-gerard": {
+  "nationality": "{{flagicon|GBR}} British",
+  "podiums": "0",
+  "points": "0",
+  "teams": "Privateer [[English Racing Automobiles|ERA]] and [[Cooper Car Company|Cooper]]",
+  "off_f1_sections": [
+   "Post-war racing career"
+  ],
+  "title": "Bob Gerard",
+  "found": true
+ },
+ "bob-said": {
+  "nationality": "{{flagicon|USA}} American",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Connaught Engineering|Connaught]]",
+  "relatives": "[[Boris Said]] (son)",
+  "off_f1_sections": [
+   "Motorsports career results"
+  ],
+  "title": "Bob Said",
+  "found": true
+ },
+ "bobby-rahal": {
+  "nationality": "{{flagicon|USA}} American",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Walter Wolf Racing|Wolf]]",
+  "off_f1_sections": [
+   "Motorsports",
+   "Motorsports career results",
+   "Racing career"
+  ],
+  "title": "Bobby Rahal",
+  "found": true
+ },
+ "bobby-unser": {
+  "nationality": "{{flagicon|USA}} American",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[British Racing Motors|BRM]]",
+  "off_f1_sections": [
+   "Racing career"
+  ],
+  "title": "Robert William Unser",
+  "found": true
+ },
+ "boy-hayje": {
+  "nationality": "{{flagicon|NLD}} Dutch",
+  "podiums": "0",
+  "points": "0",
+  "teams": "Non-works [[Penske Racing|Penske]], [[RAM Racing|RAM]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Boy Hayje",
+  "found": true
+ },
+ "brausch-niemann": {
+  "nationality": "{{flagicon|ZAF|1928}} South African",
+  "podiums": "0",
+  "points": "0",
+  "teams": "non-works [[Team Lotus|Lotus]]",
+  "off_f1_sections": [],
+  "title": "Brausch Niemann",
+  "found": true
+ },
+ "brett-lunger": {
+  "nationality": "{{flagicon|USA}} American",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Hesketh Racing|Hesketh]], [[Surtees Racing Organisation|Surtees]], non-works [[March Engineering|March]], non-works [[McLaren (racing)|McLaren]], [[Ensign (racing team)|Ensign]]",
+  "off_f1_sections": [],
+  "title": "Brett Lunger",
+  "found": true
+ },
+ "brian-hart": {
+  "nationality": "{{flagicon|GBR}} British",
+  "podiums": "0",
+  "points": "0",
+  "teams": "Privateer [[Protos (constructor)|Protos]]",
+  "off_f1_sections": [],
+  "title": "Brian Roger Hart",
+  "found": true
+ },
+ "brian-henton": {
+  "nationality": "{{flagicon|GBR}} British",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Team Lotus|Lotus]], non-works [[March Engineering|March]], [[Boro (Formula One)|Boro]], [[Toleman]], [[Arrows Grand Prix International|Arrows]], [[Tyrrell Racing|Tyrrell]]",
+  "off_f1_sections": [],
+  "title": "Brian Henton",
+  "found": true
+ },
+ "brian-naylor": {
+  "off_f1_sections": [],
+  "title": "Brian Naylor",
+  "found": true
+ },
+ "brian-redman": {
+  "nationality": "{{flagicon|GBR}} British",
+  "podiums": "1",
+  "points": "8",
+  "teams": "[[Cooper Car Company|Cooper]], [[Frank Williams Racing Cars|Williams]], [[Surtees Racing Organisation|Surtees]], [[McLaren (racing)|McLaren]], [[BRM]], [[Shadow Racing Cars|Shadow]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Brian Redman",
+  "found": true
+ },
+ "brian-shawe-taylor": {
+  "nationality": "{{flagicon|GBR}} British",
+  "podiums": "0",
+  "points": "0",
+  "teams": "non-works [[Maserati in motorsport|Maserati]], [[Scuderia Ferrari|Ferrari]], [[English Racing Automobiles|ERA]]",
+  "off_f1_sections": [],
+  "title": "Brian Shawe Taylor",
+  "found": true
+ },
+ "bruce-halford": {
+  "nationality": "{{flagicon|GBR}} British",
+  "podiums": "0",
+  "points": "0",
+  "teams": "non-works [[Maserati in motorsport|Maserati]], [[Team Lotus|Lotus]], and [[Cooper Car Company|Cooper]]",
+  "off_f1_sections": [],
+  "title": "Bruce Halford",
+  "found": true
+ },
+ "bruce-johnstone": {
+  "off_f1_sections": [],
+  "title": "Bruce Johnstone",
+  "found": true
+ },
+ "carel-godin-de-beaufort": {
+  "nationality": "{{flagicon|NED}} [[Formula One drivers from the Netherlands|Dutch]]",
+  "podiums": "0",
+  "points": "4",
+  "teams": "[[Ecurie Maarsbergen|Maarsbergen]], ''privateer'' [[Maserati in motorsport|Maserati]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results"
+  ],
+  "title": "Carel Godin de Beaufort",
+  "found": true
+ },
+ "carlos-menditeguy": {
+  "nationality": "{{flagicon|ARG}} Argentine",
+  "podiums": "1",
+  "points": "9",
+  "teams": "[[Gordini]], [[Maserati in motorsport|Maserati]], [[Scuderia Centro Sud]]",
+  "off_f1_sections": [],
+  "title": "Carlos Menditeguy",
+  "found": true
+ },
+ "carroll-shelby": {
+  "nationality": "{{flagicon|USA}} American <!-- before adding a nationality, see [[MOS:INFONAT]] -->",
+  "podiums": "0",
+  "points": "0",
+  "teams": "[[Aston Martin in Formula One|Aston Martin]], non-works [[Maserati in motorsport|Maserati]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Shelby Cobra and Ford GT Racing"
+  ],
+  "title": "Carroll Shelby",
+  "found": true
+ },
+ "cesare-perdisa": {
+  "nationality": "{{flagicon|ITA}} [[Formula One drivers from Italy|Italian]]",
+  "podiums": "2",
+  "points": "5",
+  "teams": "[[Maserati in motorsport|Maserati]], [[Scuderia Ferrari|Ferrari]]",
+  "off_f1_sections": [
+   "Racing career"
+  ],
+  "title": "Cesare Perdisa",
+  "found": true
+ },
+ "charles-de-tornaco": {
+  "nationality": "{{flagicon|BEL}} Belgian",
+  "podiums": "0",
+  "points": "0",
+  "teams": "non-works [[Scuderia Ferrari|Ferrari]]",
+  "off_f1_sections": [],
+  "title": "Charles de Tornaco",
+  "found": true
+ },
+ "charles-pozzi": {
+  "nationality": "{{flagicon|FRA}} French",
+  "podiums": "0",
+  "points": "0",
+  "teams": "privateer [[Talbot-Lago]]",
+  "off_f1_sections": [
+   "Racing career"
+  ],
+  "title": "Charles Pozzi",
+  "found": true
+ },
+ "chico-landi": {
+  "nationality": "{{flagicon|BRA|1889}} Brazilian",
+  "podiums": "0",
+  "points": "1.5",
+  "teams": "[[Maserati in motorsport|Maserati]] inc. as privateer; privateer [[Ferrari]]",
+  "off_f1_sections": [],
+  "title": "Chico Landi",
+  "found": true
+ },
+ "chico-serra": {
+  "nationality": "{{flagicon|BRA|1968}} Brazilian",
+  "podiums": "0",
+  "points": "1",
+  "teams": "[[Fittipaldi Automotive|Fittipaldi]], [[Arrows Grand Prix International|Arrows]]",
+  "relatives": "[[Daniel Serra]] (son)",
+  "off_f1_sections": [
+   "Complete European Le Mans Series results"
+  ],
+  "title": "Chico Serra",
+  "found": true
+ },
+ "chris-amon": {
+  "nationality": "{{flagicon|NZL}} [[Formula One drivers from New Zealand|New Zealander]]",
+  "podiums": "11",
+  "points": "83",
+  "teams": "[[Reg Parnell Racing|Parnell]], ''privateer'' [[Brabham]], [[McLaren]], [[Cooper Car Company|Cooper]], [[Chris Amon Racing|Amon]], [[Scuderia Ferrari|Ferrari]], [[March Engineering|March]], [[Equipe Matra|Matra]], [[Tecno (motorsport)|Tecno]], [[Tyrrell Racing|Tyrrell]], [[BRM]], [[Ensign (racing team)|Ensign]], [[Wolf–Williams Racing|Wolf–Williams]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Racing career"
+  ],
+  "title": "Chris Amon",
+  "found": true
+ },
+ "chris-bristow": {
+  "nationality": "{{flagicon|GBR}} British",
+  "podiums": "0",
+  "points": "0",
+  "teams": "non-works [[Cooper Car Company|Cooper]]",
+  "off_f1_sections": [],
+  "title": "Chris Bristow",
+  "found": true
+ },
+ "chris-craft": {
+  "off_f1_sections": [],
+  "title": "Chris Craft",
+  "found": true
+ },
+ "chris-irwin": {
+  "nationality": "{{flagicon|GBR}} British",
+  "podiums": "0",
+  "points": "2",
+  "teams": "[[Brabham]], [[Reg Parnell Racing]]",
+  "off_f1_sections": [],
+  "title": "Chris Irwin",
+  "found": true
+ },
+ "chris-lawrence": {
+  "off_f1_sections": [],
+  "title": "Chris Lawrence",
+  "found": true
+ },
+ "christian-danner": {
+  "nationality": "{{flagicon|DEU}} German",
+  "podiums": "0",
+  "points": "4",
+  "teams": "[[Zakspeed]], [[Osella]], [[Arrows Grand Prix International|Arrows]], [[Rial Racing|Rial]]",
+  "off_f1_sections": [
+   "Complete 24 Hours of Le Mans results",
+   "Motorsports career results",
+   "Other racing"
+  ],
+  "title": "Christian Danner",
+  "found": true
+ },
+ "christian-goethals": {
+  "title": "Christian Roger Xavier Marie Joseph Ghislain Goethals",
+  "found": false
  }
 }
